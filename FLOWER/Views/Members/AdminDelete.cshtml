@@ -1,0 +1,34 @@
+﻿@model FLOWER.Models.Member
+@{
+    ViewBag.Title = "確認刪除會員";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow rounded-4 border-danger">
+        <div class="card-header bg-danger text-white fs-4 fw-bold">⚠️ 確認刪除會員</div>
+        <div class="card-body">
+            <p>你確定要刪除這位會員嗎？此操作無法復原。</p>
+
+            <dl class="row">
+                <dt class="col-sm-3">帳號</dt>
+                <dd class="col-sm-9">@Model.Account</dd>
+
+                <dt class="col-sm-3">姓名</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+            </dl>
+
+            @using (Html.BeginForm("AdminDelete", "Members", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.Id)
+
+                <button type="submit" class="btn btn-danger">✅ 確定刪除</button>
+                <a href="@Url.Action("AdminList", "Members")" class="btn btn-secondary ms-2">取消</a>
+            }
+        </div>
+    </div>
+</div>

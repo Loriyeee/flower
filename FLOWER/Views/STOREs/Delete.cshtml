@@ -1,0 +1,44 @@
+﻿@model FLOWER.Models.STORE
+
+@{
+    ViewBag.Title = "刪除商品";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4 text-danger">⚠️ 確認刪除商品</h2>
+
+<h4 class="text-center text-muted mb-4">您確定要刪除以下商品嗎？</h4>
+
+<div class="container">
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NAME)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.NAME)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SNAME)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.SNAME)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PICNAME)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PICNAME)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PRICE)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PRICE)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MARK)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.MARK)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsAvailable)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.IsAvailable)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.ID" />
+
+        <button type="submit" class="btn btn-danger">確認刪除</button>
+        @Html.ActionLink("取消返回", "Index", null, new { @class = "btn btn-secondary ml-2" })
+    }
+</div>

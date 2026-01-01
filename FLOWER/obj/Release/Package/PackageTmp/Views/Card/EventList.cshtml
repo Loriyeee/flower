@@ -1,0 +1,90 @@
+﻿@model IEnumerable<FLOWER.ViewModels.CheckInEventViewModel>
+@{
+    ViewBag.Title = "🔧 活動管理清單";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string current = ViewBag.CurrentStatus as string ?? "all";
+}
+
+<div class="container my-5">
+    <h3 class="text-center mb-4">🔧 活動打卡管理清單</h3>
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-info text-center fw-bold shadow rounded-pill">
+            @TempData["Msg"]
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <div class="btn-group" role="group">
+                <a href="@Url.Action("EventList", new { status = "all" })"
+                   class="btn btn-sm @(current == "all" ? "btn-dark" : "btn-outline-dark")">全部</a>
+                <a href="@Url.Action("EventList", new { status = "active" })"
+                   class="btn btn-sm @(current == "active" ? "btn-success" : "btn-outline-success")">進行中</a>
+                <a href="@Url.Action("EventList", new { status = "closed" })"
+                   class="btn btn-sm @(current == "closed" ? "btn-secondary" : "btn-outline-secondary")">已結束</a>
+            </div>
+        </div>
+        <a href="@Url.Action("EventCreate", "Card")" class="btn btn-primary rounded-pill shadow-sm">
+            ➕ 新增活動
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover text-center align-middle shadow">
+        <thead class="table-light">
+            <tr>
+                <th>活動名稱</th>
+                <th>期間</th>
+                <th>密碼</th>
+                <th>打卡人數</th> <!-- ✅ 新增 -->
+                <th>目前活動</th>
+                <th>結案狀態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>
+                        @(item.StartDate.HasValue ? item.StartDate.Value.ToString("yyyy/MM/dd") : "")
+                        ~
+                        @(item.EndDate.HasValue ? item.EndDate.Value.ToString("yyyy/MM/dd") : "")
+                    </td>
+                    <td>@item.Code</td>
+                    <td>@item.CheckInCount</td> <!-- ✅ 顯示打卡人數 -->
+                    <td>@(item.IsCurrent ? "📌 是" : "—")</td>
+                    <td>@(item.IsClosed ? "✅ 已結案" : "進行中")</td>
+                    <td>
+                        <a href="@Url.Action("EventEdit", "Card", new { id = item.Id })"
+                           class="btn btn-sm btn-outline-primary mb-1">✏️ 編輯</a>
+
+                        @if (!item.IsCurrent)
+                        {
+                            <a href="@Url.Action("EventSetCurrent", "Card", new { id = item.Id })"
+                               class="btn btn-sm btn-outline-info mb-1">📍 設為目前</a>
+                        }
+
+                        @if (!item.IsClosed)
+                        {
+                            <a href="@Url.Action("EventClose", "Card", new { id = item.Id })"
+                               class="btn btn-sm btn-outline-danger mb-1"
+                               onclick="return confirm('確定要結案這個活動嗎？')">✅ 結案</a>
+                        }
+
+                        @* 🎲 抽出得獎者按鈕 *@
+                        <a href="@Url.Action("DrawWinners", "Card", new { id = item.Id })"
+                           class="btn btn-sm btn-outline-warning mb-1">🎲 抽出得獎者</a>
+
+
+                        <a href="@Url.Action("WinnerManageByEvent", "Card", new { id = item.Id })"
+                           class="btn btn-sm btn-outline-secondary mb-1">🏆 得獎者管理</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

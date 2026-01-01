@@ -1,0 +1,78 @@
+﻿/* 🟤 全站背景設定 */
+body {
+    background-color: #fffdf9;
+    color: #333;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+    background-image: url('/images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+@media (min-width: 1400px) {
+    body {
+        background-image: url('/images/background-xl.jpg');
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: top;
+    }
+}
+
+/* 🟤 輪播圖片 */
+.swiper-slide img {
+    width: 100%;
+    height: 700px; /* 調整為更大 */
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .swiper-slide img {
+        height: 450px; /* 手機響應 */
+    }
+}
+
+/* 🟤 作品卡片 */
+.card img {
+    width: 100%;
+    height: 350px; /* 放大卡片圖片 */
+    object-fit: cover;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 768px) {
+    .card img {
+        height: 250px;
+    }
+}
+
+/* 🟤 標題與描述 */
+.product-title {
+    font-size: 1.8rem; /* 放大標題 */
+    font-weight: bold;
+    color: #4a3b36;
+    background-color: rgba(255, 240, 245, 0.95);
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.product-description {
+    font-size: 1.2rem;
+    color: #555;
+    text-align: center;
+    padding: 6px 12px;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+}
+
+/* 其餘 CSS 保留原本設定，可放置原本檔案 */

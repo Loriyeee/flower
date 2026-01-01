@@ -1,0 +1,351 @@
+﻿/* 🟤 全站背景設定 */
+body {
+    background-color: #fffdf9;
+    color: #333;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+    background-image: url('/images/background.jpg');
+    background-size: cover; /* 🚀 關鍵：將 cover 獨立出來寫 */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+@media (min-width: 1400px) {
+    body {
+        background-image: url('~/images/background-xl.jpg');
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: top;
+    }
+}
+
+/* 🟤 導覽列與頁首 */
+.nav-link {
+    font-size: 16px;
+    color: #666 !important;
+}
+
+    .nav-link:hover {
+        color: #8c5e58 !important;
+    }
+
+header {
+    background-color: #fdfaf6;
+}
+
+footer {
+    background-color: #f3f1ed;
+    color: #888;
+}
+
+/* 🟤 LOGO 與 BANNER */
+.logo {
+    height: 90px;
+    margin-right: 100px;
+}
+
+.banner-with-menu {
+    /* 🚀 關鍵修正：將原本縮寫的那一行拆解為以下四行，消除 "cover" 警告 */
+    background-image: url('/images/banner.jpg');
+    background-position: center;
+    background-size: cover; /* 獨立寫在 size 屬性中 */
+    background-repeat: no-repeat;
+    height: 420px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.banner-overlay {
+    padding: 10px 30px;
+}
+
+.custom-navbar {
+    background-color: transparent !important;
+}
+
+/* 🟤 導覽選單美化 */
+.menu-link {
+    transition: all 0.3s ease;
+    padding: 10px 16px !important;
+    border-radius: 8px;
+}
+
+    .menu-link:hover {
+        background-color: #f8f9fa;
+        color: #212529 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+    }
+
+/* 🟤 網站標題 */
+.site-title {
+    font-family: 'Segoe UI Rounded', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+    font-size: 36px;
+    color: #fffaf4;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 6px 20px;
+    border-radius: 20px;
+}
+
+/* 🟤 通用容器與社群 icon */
+.container {
+    padding: 20px;
+}
+
+.social-links {
+    z-index: 100;
+}
+
+.social-icon {
+    color: #555;
+    transition: transform 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+}
+
+    .social-icon:hover {
+        color: #8c5e58;
+        transform: scale(1.2);
+    }
+
+/* 🟤 登入頁面 */
+body.login-page {
+    background: linear-gradient(to bottom, #fff6f9, #fceff5);
+}
+
+.login-center-wrapper {
+    position: relative;
+    top: -60px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 1rem;
+    z-index: 5;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    padding: 3rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    max-width: 480px;
+    width: 100%;
+    font-family: 'Segoe UI', '微軟正黑體', sans-serif;
+}
+
+    .login-card h2 {
+        color: #b85c85;
+        font-size: 2rem;
+        font-family: 'Segoe UI', cursive;
+        margin-bottom: 2rem;
+    }
+
+.btn-flower {
+    background-color: #c77a9b;
+    color: white;
+    border: none;
+}
+
+    .btn-flower:hover {
+        background-color: #a8587c;
+        color: white;
+    }
+
+.login-hint {
+    text-align: center;
+    font-size: 1rem;
+    color: #a28791;
+    margin-top: 1.5rem;
+    font-family: 'Segoe UI', cursive;
+}
+
+/* 🟤 下拉選單 */
+.dropdown-menu {
+    background-color: #fffdf9;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+}
+
+.dropdown-item {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+    .dropdown-item:hover {
+        background-color: #fef3f0;
+        font-weight: 500;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+/* 🟤 品牌理念區塊 */
+.about-section,
+.timeline-section {
+    background-color: #fffaf4;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+}
+
+/* 🟤 時間軸樣式 */
+.timeline-alt {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.timeline-item-alt {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+
+    .timeline-item-alt .content {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+        .timeline-item-alt .content:hover {
+            transform: translateY(-5px);
+        }
+
+    .timeline-item-alt.left {
+        left: 0;
+        text-align: right;
+    }
+
+    .timeline-item-alt.right {
+        left: 50%;
+    }
+
+.timeline-alt::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    background-color: #d8b6a4;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-item-alt::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: #d8b6a4;
+    border: 2px solid white;
+    border-radius: 50%;
+    top: 20px;
+}
+
+.timeline-item-alt.right::before {
+    left: -8px;
+}
+
+@media screen and (max-width: 768px) {
+    .timeline-item-alt {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+        .timeline-item-alt.left,
+        .timeline-item-alt.right {
+            left: 0;
+            text-align: left;
+        }
+
+    .timeline-alt::before {
+        left: 20px;
+    }
+
+    .timeline-item-alt::before {
+        left: 12px;
+        right: auto;
+    }
+}
+
+/* 🟤 輪播與控制鈕 */
+.carousel-item {
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+    .carousel-item.active {
+        opacity: 1;
+        position: relative;
+    }
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    padding: 20px;
+    background-size: 60%;
+    filter: invert(1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 2px solid #444;
+    margin: 0 6px;
+}
+
+.carousel-indicators .active {
+    background-color: #000;
+}
+
+.product-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #4a3b36;
+    background-color: rgba(255, 240, 245, 0.9);
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.product-description {
+    font-size: 1.1rem;
+    color: #555;
+    text-align: center;
+    padding: 4px 10px;
+    font-family: '微軟正黑體', 'Segoe UI', sans-serif;
+}
+
+.card-body {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    border-radius: 0 0 12px 12px;
+}

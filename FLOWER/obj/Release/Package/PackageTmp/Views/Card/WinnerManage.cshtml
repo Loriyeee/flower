@@ -1,0 +1,50 @@
+﻿@model IEnumerable<FLOWER.Models.CheckInWinner>
+@{
+    ViewBag.Title = "🎯 得獎管理";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h3 class="text-center mb-4">🎯 得獎名單維護</h3>
+
+    <div class="text-end mb-3">
+        <a href="@Url.Action("WinnerCreate", "Card")" class="btn btn-success rounded-pill shadow-sm">➕ 新增得獎者</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">尚無得獎資料。</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>活動</th>
+                    <th>會員</th>
+                    <th>獎品</th>
+                    <th>點數</th>
+                    <th>時間</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.EventId</td>
+                        <td>@item.MemberId</td>
+                        <td>@item.Prize</td>
+                        <td>@item.Point</td>
+                        <td>@item.CreatedAt.ToString("yyyy/MM/dd")</td>
+                        <td>
+                            <a href="@Url.Action("WinnerDelete", "Card", new { id = item.Id })"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('確定要刪除這筆資料嗎？')">❌ 刪除</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

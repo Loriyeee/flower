@@ -1,0 +1,137 @@
+﻿@model FLOWER.Models.Comment
+@{
+    ViewBag.Title = "🌸 撰寫留言";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        background: #fffafc;
+        border-radius: 2rem;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        padding: 2rem 2.5rem;
+        max-width: 700px;
+        margin: auto;
+        font-family: 'Segoe UI', '微軟正黑體', sans-serif;
+    }
+
+    label {
+        font-weight: bold;
+        color: #8b4b5a;
+    }
+
+    .form-control, .form-select {
+        border-radius: 1rem;
+        border: 1px solid #ddd;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .star {
+        font-size: 1.8rem;
+        color: #e0cfd4;
+        transition: color 0.3s;
+    }
+
+        .star:hover,
+        .star.active {
+            color: #f5a3b5;
+        }
+
+    .btn-pink {
+        background: linear-gradient(to right, #f8c9d4, #fce1e8);
+        color: #8b4b5a;
+        border: none;
+        font-weight: bold;
+        border-radius: 2rem;
+        transition: 0.3s;
+    }
+
+        .btn-pink:hover {
+            background: linear-gradient(to right, #f7b6c6, #fbd0df);
+            transform: scale(1.02);
+        }
+</style>
+
+<div class="container my-5">
+    <div class="form-container">
+        <h3 class="text-center mb-4">📝 撰寫留言</h3>
+
+        @using (Html.BeginForm("Write", "Comment", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Name, "暱稱")
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "請輸入您的名字" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email, "Email（選填）")
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "可收到回覆通知" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Category, "留言分類")
+                @Html.DropDownListFor(m => m.Category, new SelectList(new[] {
+                    "✨ 一般留言", "❓ 問題詢問", "💡 意見建議", "❤️ 愛的鼓勵", "🧸 售後服務"
+                }), "請選擇分類", new { @class = "form-select", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Rating, "評分")
+                <div id="star-container">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="bi bi-star-fill star" data-value="@i"></i>
+                    }
+                </div>
+                @Html.HiddenFor(m => m.Rating, new { @id = "Rating" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Content, "留言內容")
+                @Html.TextAreaFor(m => m.Content, 5, 40, new { @class = "form-control", required = "required", placeholder = "留下你的心聲吧..." })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">上傳圖片（選填）</label>
+                <input type="file" name="upload" class="form-control" accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-pink w-100">🌸 送出留言</button>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('Rating');
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.getAttribute('data-value'));
+                ratingInput.value = value;
+                stars.forEach(s => {
+                    s.classList.toggle('active', parseInt(s.getAttribute('data-value')) <= value);
+                });
+            });
+        });
+    </script>
+}
+
+
+
+
+
+<!-- 背景圖片-->
+
+<style>
+    body {
+        background-image: url('/images/background_about.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>

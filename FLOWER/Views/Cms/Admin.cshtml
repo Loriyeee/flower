@@ -1,0 +1,66 @@
+﻿@{
+    ViewBag.Title = "後台管理中心";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🌿 森織花坊 後台管理中心</h2>
+
+<div class="row text-center">
+
+    <!-- 首頁輪播圖 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "HomeShows")" class="btn btn-outline-primary btn-lg w-100 shadow rounded-4">
+            🖼 首頁輪播圖維護
+        </a>
+    </div>
+
+    <!-- 市集活動 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "Markets")" class="btn btn-outline-success btn-lg w-100 shadow rounded-4">
+            🛍 市集活動管理
+        </a>
+    </div>
+
+    <!-- ✅ 新增：商品小舖 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "STOREs")" class="btn btn-outline-warning btn-lg w-100 shadow rounded-4">
+            🧵 商品小舖管理
+        </a>
+    </div>
+
+    <!-- 訂單管理 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Order_backend", "Orders")" class="btn btn-outline-dark btn-lg w-100 shadow rounded-4">
+            📦 專屬訂製管理
+        </a>
+    </div>
+
+    <!-- 會員資料 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("AdminList", "Members")" class="btn btn-outline-info btn-lg w-100 shadow rounded-4">
+            👤 會員資料管理
+        </a>
+    </div>
+
+    <!-- 活動打卡 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("EventList", "Card")" class="btn btn-outline-secondary btn-lg w-100 shadow rounded-4">
+            📍 活動打卡管理
+        </a>
+    </div>
+
+    <!-- ✅ 新增：留言版維護 -->
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("BackendList", "Comments")" class="btn btn-outline-danger btn-lg w-100 shadow rounded-4">
+            💬 留言版維護
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("OrderAdminList", "STOREs")" class="btn btn-outline-danger btn-lg w-100 shadow rounded-4">
+            🧾 結帳管理
+        </a>
+    </div>
+
+
+</div>

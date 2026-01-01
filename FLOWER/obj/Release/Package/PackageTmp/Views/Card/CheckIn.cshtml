@@ -1,0 +1,77 @@
+﻿@model FLOWER.Models.CheckInEvent
+@{
+    ViewBag.Title = "📸 活動打卡";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5" style="max-width: 600px;">
+    <h3 class="text-center mb-4">📸 活動打卡</h3>
+
+    @* 美化提示框：顯示訊息 *@
+    @if (TempData["Msg"] != null)
+    {
+        <div class="card shadow-lg border-start border-5 border-danger p-3 mb-4 bg-light rounded-4">
+            <div class="text-danger fw-bold text-center">
+                @TempData["Msg"]
+            </div>
+        </div>
+    }
+
+    @if (Model != null)
+    {
+        <div class="card shadow rounded-4 p-4">
+            <h4 class="text-primary">@Model.Title</h4>
+            <p class="text-muted">@Model.Description</p>
+
+            @using (Html.BeginForm("CheckIn", "Card", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("EventId", Model.Id)
+
+                <div class="mb-3">
+                    <label class="form-label">請輸入活動密碼：</label>
+                    <input type="text" name="InputCode" class="form-control" required />
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">✅ 確認打卡</button>
+            }
+        </div>
+    }
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["CheckInAlert"] != null)
+    {
+        <script>
+            Swal.fire({
+                icon: '@(TempData["CheckInAlert"].ToString().Contains("❌") ? "error" :
+                        TempData["CheckInAlert"].ToString().Contains("⚠️") ? "warning" : "success")',
+                html: '@Html.Raw(TempData["CheckInAlert"])',
+                confirmButtonText: '🌼 知道了',
+                background: '#fff9f9',
+                color: '#6c4c3d',
+                customClass: {
+                    popup: 'swal-custom-popup'
+                }
+            });
+        </script>
+    }
+}
+
+
+
+<!-- 背景圖片-->
+
+<style>
+    body {
+        background-image: url('/images/background_Card.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>
+

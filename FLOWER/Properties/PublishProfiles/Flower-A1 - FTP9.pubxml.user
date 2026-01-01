@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+此檔案由您的 Web 專案發佈/封裝處理序使用。您可以藉由編輯此 MSBuild 檔案，
+自訂此處理序的行為。若要深入了解，請前往 https://go.microsoft.com/fwlink/?LinkID=208121。 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAfjArABz7CUyQbMHjIjKMCwAAAAACAAAAAAAQZgAAAAEAACAAAACs5vPHJVGl1bm2Qhb1zbnowfoU2nnrrFLZ7i8P1eCPbgAAAAAOgAAAAAIAACAAAACe9pJBXk/8Mv0xKrlrPyiquAi0Cu/tAIABg51IFShPLoAAAAAQwSdx5V3HTjJo0nB9XSfEsVIdTC/xKaozhc6r0QzFhT4BNuRzBi0m+mfPIslaOtVpb0NdTSERjy2446UjpgDdTIE/TdvDnpw561AfwEzXqsAa0RSlh9mcqIR2APwnmv6LakQSSvs7mKTbHryso6e1gtZymd7PpD6vQLUBINTmWkAAAABy7PTVtxvmPKNmmMdKDZlJb48ijz0mQXP0wp7IEAV8JiOy+z1/oQ2wP41KbtvU9kw6AXBNCWO4OVBZNouCVtxs</EncryptedPassword>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,78 @@
+﻿@model IEnumerable<FLOWER.Models.ORDER>
+
+@{
+    ViewBag.Title = "訂製查詢後台";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">🧾 專屬訂製管理清單</h2>
+
+    <!-- 🔽 結案狀態篩選 -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            @using (Html.BeginForm("Order_backend", "ORDERs", FormMethod.Get))
+            {
+                <label for="status" class="form-label">結案狀態：</label>
+                <select name="status" class="form-select" onchange="this.form.submit();">
+                    <option value="" @(ViewBag.CurrentStatus == "" ? "selected" : "")>全部</option>
+                    <option value="N" @(ViewBag.CurrentStatus == "N" ? "selected" : "")>未結案</option>
+                    <option value="Y" @(ViewBag.CurrentStatus == "Y" ? "selected" : "")>已結案</option>
+                </select>
+            }
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped align-middle">
+        <thead class="table-secondary">
+            <tr>
+                <th>姓名</th>
+                <th>電話</th>
+                <th>LINE</th>
+                <th>Email</th>
+                <th>需求日期</th>
+                <th>聯絡時間</th>
+                <th>類別</th>
+                <th>份數</th>
+                <th>預算</th>
+                <th>備註</th>
+                <th>自訂項目</th>
+                <th>結案狀態</th>
+                <th class="text-center">操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NAME</td>
+                    <td>@item.TEL</td>
+                    <td>@item.LINE</td>
+                    <td>@item.MAIL</td>
+                    <td>@(item.DEMAND_DATE?.ToString("yyyy-MM-dd"))</td>
+                    <td>@item.TIME</td>
+                    <td>@item.KIND</td>
+                    <td>@item.QTY</td>
+                    <td>@item.PRICE</td>
+                    <td>@item.MEMO</td>
+                    <td>@item.CUSTOM_ITEMS</td>
+                    <td>
+                        @(item.CloseCode == "Y" ? "✅ 已結案" : "🕒 處理中")
+                    </td>
+                    <td class="text-center">
+                        @Html.ActionLink("Edit", "Edit", "ORDERs", new { id = item.ID }, new { @class = "btn btn-sm btn-outline-primary mx-1" })
+                        @Html.ActionLink("Delete", "Delete", "ORDERs", new { id = item.ID }, new { @class = "btn btn-sm btn-outline-danger mx-1" })
+                        @Html.ActionLink(item.CloseCode == "Y" ? "🔓 解鎖" : "✅ 結案", "ToggleCloseCode", "ORDERs", new { id = item.ID }, new { @class = "btn btn-sm btn-outline-secondary mx-1" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center mt-4">
+            😢 沒有符合條件的訂製資料
+        </div>
+    }
+</div>

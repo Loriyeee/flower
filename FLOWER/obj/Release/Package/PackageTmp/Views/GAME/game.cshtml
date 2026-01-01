@@ -1,0 +1,293 @@
+﻿@{
+    ViewBag.Title = "經典水果盤";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="game-wrapper">
+    <h1>🎰 幸運水果盤</h1>
+
+    <div class="machine-container">
+        <div class="grid">
+            <div class="cell" id="cell-0">🍒</div>
+            <div class="cell" id="cell-1">🔔</div>
+            <div class="cell" id="cell-2">🍋</div>
+
+            <div class="cell" id="cell-7">🍉</div>
+
+            <div class="control-panel">
+                <button id="spinBtn" class="btn-start">GO</button>
+                <div class="info-text">
+                    今日剩餘: <span id="remainCount">3</span>
+                </div>
+            </div>
+
+            <div class="cell" id="cell-3">🍊</div>
+            <div class="cell" id="cell-6">🍎</div>
+            <div class="cell" id="cell-5">⭐</div>
+            <div class="cell" id="cell-4">7️⃣</div>
+        </div>
+    </div>
+
+    <div id="message">準備開始...</div>
+</div>
+
+<style>
+    .game-wrapper {
+        min-height: calc(100vh - 150px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+    }
+
+    .machine-container {
+        background: linear-gradient(45deg,#f1c40f,#d35400);
+        padding: 20px;
+        border-radius: 20px;
+        border: 5px solid #f39c12;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 110px);
+        grid-template-rows: repeat(3, 110px);
+        gap: 12px;
+    }
+
+    .cell {
+        background: #ecf0f1;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+        transition: 0.1s;
+        border: 2px solid #bdc3c7;
+        color: #333;
+    }
+
+        .cell.active {
+            background: #fff176;
+            border: 4px solid #e74c3c;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #f1c40f;
+        }
+
+    .control-panel {
+        grid-column: 2;
+        grid-row: 2;
+        background: #34495e;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .btn-start {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 65px;
+        height: 65px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 4px #c0392b;
+    }
+
+        .btn-start:active {
+            box-shadow: 0 2px #c0392b;
+            transform: translateY(2px);
+        }
+
+        .btn-start:disabled {
+            background: #95a5a6;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+    .info-text {
+        color: white;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+    #message {
+        margin-top: 25px;
+        font-size: 22px;
+        color: #d35400;
+        font-weight: bold;
+        height: 30px;
+    }
+
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        background: rgba(255, 255, 255, 0.98);
+        color: #2c3e50;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 100px rgba(0,0,0,0.5);
+        z-index: 9999;
+        text-align: center;
+        min-width: 300px;
+        border: 2px solid #f1c40f;
+    }
+
+        .popup button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #e74c3c;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const cells = [
+        document.getElementById('cell-0'), document.getElementById('cell-1'),
+        document.getElementById('cell-2'), document.getElementById('cell-3'),
+        document.getElementById('cell-4'), document.getElementById('cell-5'),
+        document.getElementById('cell-6'), document.getElementById('cell-7')
+    ];
+
+    const items = ['櫻桃', '鈴鐺', '檸檬', '橘子', '777', '星星', '蘋果', '西瓜'];
+    const spinBtn = document.getElementById('spinBtn');
+    const remainSpan = document.getElementById('remainCount');
+    const msgDiv = document.getElementById('message');
+
+    let currentPos = 0;
+    let spinning = false;
+    const MAX_PLAYS = 3;
+
+    // 🔹 關鍵修正：從 Session 獲取 Member ID 來區分 LocalStorage 的 Key
+    // 這樣 A01 跟 A02 的次數就不會打架
+    const memberId = '@(Session["member"] != null ? ((FLOWER.Models.Member)Session["member"]).Id.ToString() : "")';
+    const isLoggedIn = memberId !== "";
+
+    // 🔹 初始化與跨日重置檢查 (加上 MemberId 區隔)
+    function checkDailyData() {
+        const today = new Date().toLocaleDateString();
+        const storageKey = 'fruitGame_' + memberId; // 每個會員專屬的 Key
+
+        let data = JSON.parse(localStorage.getItem(storageKey)) || { date: "", count: 0 };
+
+        if (data.date !== today) {
+            data = { date: today, count: 0 };
+            localStorage.setItem(storageKey, JSON.stringify(data));
+        }
+        return data;
+    }
+
+    function updateUI() {
+        if (!isLoggedIn) {
+            remainSpan.innerText = MAX_PLAYS;
+            return;
+        }
+        const data = checkDailyData();
+        remainSpan.innerText = MAX_PLAYS - data.count;
+        if (data.count >= MAX_PLAYS) {
+            spinBtn.disabled = true;
+            msgDiv.innerText = "今日遊玩次數已達上限";
+        } else {
+            spinBtn.disabled = false;
+        }
+    }
+
+    updateUI();
+
+    spinBtn.addEventListener('click', function() {
+        if (!isLoggedIn) {
+            showPopup("⚠️ 請先登入會員才能參加遊戲！");
+            return;
+        }
+
+        const data = checkDailyData();
+        if (data.count >= MAX_PLAYS) {
+            showPopup("🚫 今日遊玩額度已用完，明天再來吧！");
+            return;
+        }
+
+        if (spinning) return;
+        runSlotMachine();
+    });
+
+    function runSlotMachine() {
+        spinning = true;
+        spinBtn.disabled = true;
+        msgDiv.innerText = "運氣開獎中...";
+
+        let totalSteps = 24 + Math.floor(Math.random() * 8);
+        let currentStep = 0;
+        let speed = 50;
+
+        function move() {
+            cells[currentPos].classList.remove('active');
+            currentPos = (currentPos + 1) % 8;
+            cells[currentPos].classList.add('active');
+            currentStep++;
+
+            if (currentStep < totalSteps) {
+                if (totalSteps - currentStep < 8) speed += 40; // 減速效果
+                setTimeout(move, speed);
+            } else {
+                finishGame();
+            }
+        }
+        move();
+    }
+
+    function finishGame() {
+        spinning = false;
+        const resultItem = items[currentPos];
+
+        let winPoints = 5;
+        if (resultItem === '777') winPoints = 50;
+        if (resultItem === '星星') winPoints = 20;
+
+        // 更新此會員專屬的次數紀錄
+        const storageKey = 'fruitGame_' + memberId;
+        const data = checkDailyData();
+        data.count++;
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        updateUI();
+
+        msgDiv.innerText = `恭喜！抽到 ${resultItem}，獲得 ${winPoints} 點！`;
+
+        // 傳送到後端 AddPoints Action
+        fetch('@Url.Action("AddPoints", "Game")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `points=${winPoints}`
+        })
+        .then(response => response.json())
+        .then(res => {
+            if (res.success) {
+                if (data.count >= MAX_PLAYS) {
+                    showPopup(`🎉 今日 3 次機會已用完！<br>目前總點數為：<b>${res.totalPoints}</b>`);
+                }
+            } else {
+                alert(res.message);
+            }
+        });
+    }
+
+    function showPopup(msg) {
+        const div = document.createElement('div');
+        div.className = 'popup';
+        div.innerHTML = `${msg}<br><button onclick="this.parentElement.remove()">確定</button>`;
+        document.body.appendChild(div);
+    }
+});
+</script>

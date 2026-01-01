@@ -1,0 +1,42 @@
+﻿@model FLOWER.Models.ORDER
+
+@{
+    ViewBag.Title = "感謝您的訂製";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var order = TempData["OrderData"] as FLOWER.Models.ORDER;
+}
+
+<h2 style="font-family: 'Pacifico', cursive; font-size: 36px; color: #2c3e50; text-align: center; margin-top: 40px; text-shadow: 2px 2px 4px #aaa;">
+    感謝您提交定製表單，森織花坊將盡快與您聯繫，為您打造專屬美麗
+</h2>
+
+@if (order != null)
+{
+    <div class="container my-5">
+        <h4 class="mb-4 text-secondary">🌼 您填寫的訂單內容如下：</h4>
+
+        <table class="table table-bordered">
+            <tr><th>姓名</th><td>@order.NAME</td></tr>
+            <tr><th>電話</th><td>@order.TEL</td></tr>
+            <tr><th>LINE</th><td>@order.LINE</td></tr>
+            <tr><th>MAIL</th><td>@order.MAIL</td></tr>
+            <tr><th>需求日期</th><td>@(order.DEMAND_DATE?.ToString("yyyy-MM-dd"))</td></tr>
+            <tr><th>聯絡時間</th><td>@order.TIME</td></tr>
+            <tr><th>類別</th><td>@order.KIND</td></tr>
+            <tr><th>數量</th><td>@order.QTY</td></tr>
+            <tr><th>預算單價</th><td>@order.PRICE</td></tr>
+            <tr><th>設計需求</th><td>@order.MEMO</td></tr>
+            <tr><th>自訂項目</th><td>@order.CUSTOM_ITEMS</td></tr>
+        </table>
+
+        <div class="text-center mt-4">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary">返回首頁</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-5">
+        無法載入訂單資料，請重新送出表單。
+    </div>
+}

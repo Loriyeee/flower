@@ -1,0 +1,44 @@
+﻿@model IEnumerable<FLOWER.Models.STORE>
+
+@{
+    ViewBag.Title = "商品清單";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mt-4">🧾 商品清單</h2>
+
+<p class="text-right">
+    @Html.ActionLink("新增商品", "Create", null, new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.First().NAME)</th>
+            <th>@Html.DisplayNameFor(m => m.First().PICNAME)</th>
+            <th>@Html.DisplayNameFor(m => m.First().SNAME)</th>
+            <th>@Html.DisplayNameFor(m => m.First().PRICE)</th>
+            <th>@Html.DisplayNameFor(m => m.First().IsAvailable)</th>
+            <th>@Html.DisplayNameFor(m => m.First().CreatedAt)</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NAME</td>
+                <td>@item.PICNAME</td>
+                <td>@item.SNAME</td>
+                <td>NT$@item.PRICE</td>
+                <td>@(item.IsAvailable ? "✔" : "✘")</td>
+                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @Html.ActionLink("詳細", "Details", new { id = item.ID }, new { @class = "btn btn-sm btn-info" }) |
+                    @Html.ActionLink("編輯", "Edit", new { id = item.ID }, new { @class = "btn btn-sm btn-warning" }) |
+                    @Html.ActionLink("刪除", "Delete", new { id = item.ID }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

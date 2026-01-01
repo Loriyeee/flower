@@ -1,0 +1,289 @@
+﻿@{
+    ViewBag.Title = "即時報到點名";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>即時報到點名系統</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background: #f0f5ff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,122,255,0.1);
+            padding: 25px;
+        }
+
+        h2 {
+            color: #007AFF;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+            input:focus {
+                border-color: #007AFF;
+                box-shadow: 0 0 5px rgba(0,122,255,0.2);
+            }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-join {
+            background: #007AFF;
+            color: white;
+        }
+
+        .btn-close {
+            background: #ff9500;
+            color: white;
+            display: none;
+        }
+
+        .btn-stop {
+            background: #ff3b30;
+            color: white;
+            display: none;
+        }
+
+        .member-list {
+            margin-top: 25px;
+            border-top: 2px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .member-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+            color: white;
+        }
+
+        .tag-teacher {
+            background: #007AFF;
+        }
+
+        .tag-success {
+            background: #34c759;
+        }
+
+        .tag-fail {
+            background: #ff3b30;
+        }
+
+        #status-bar {
+            text-align: center;
+            font-size: 14px;
+            color: #007AFF;
+            margin: 10px 0;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .closed-msg {
+            background: #ffebeb;
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .error-input {
+            border-color: #ff3b30 !important;
+            background: #fff8f8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>📍 DIY 報到點名</h2>
+
+        <div id="login-form">
+            <div class="form-group">
+                <label>房間代碼 <span style="color:red">*</span></label>
+                <input type="text" id="roomId" placeholder="例如：DIY101" required>
+            </div>
+            <div class="form-group">
+                <label>桌號 / 編號 <span style="color:red">*</span></label>
+                <input type="text" id="tableNo" placeholder="例如：A1" required>
+            </div>
+            <div class="form-group">
+                <label>姓名 <span style="color:red">*</span></label>
+                <input type="text" id="userName" placeholder="請輸入姓名" required>
+            </div>
+            <button class="btn btn-join" onclick="startCheckIn()">開始報到 / 分享位置</button>
+        </div>
+
+        <div id="status-bar"></div>
+
+        <button id="closeBtn" class="btn btn-close" onclick="closeRoom()">🛑 結束點名 (結案)</button>
+        <button id="stopBtn" class="btn btn-stop" onclick="location.reload()">離開房間</button>
+
+        <div class="member-list" id="list-area" style="display:none;">
+            <h3 id="list-title" style="font-size: 16px; color: #333;">目前報到狀態 (50m內)</h3>
+            <div id="membersContainer"></div>
+        </div>
+    </div>
+
+    <script>
+    let watchId = null;
+    let timer = null;
+
+    function startCheckIn() {
+        const ridInput = document.getElementById('roomId');
+        const tnoInput = document.getElementById('tableNo');
+        const nameInput = document.getElementById('userName');
+
+        // 強力防呆判斷
+        let hasError = false;
+        [ridInput, tnoInput, nameInput].forEach(el => {
+            if (!el.value.trim()) {
+                el.classList.add('error-input');
+                hasError = true;
+            } else {
+                el.classList.remove('error-input');
+            }
+        });
+
+        if (hasError) {
+            alert("請填寫所有標註 * 的必填欄位！");
+            return;
+        }
+
+        const rid = ridInput.value.trim();
+        const tno = tnoInput.value.trim();
+        const name = nameInput.value.trim();
+
+        document.getElementById('status-bar').innerText = "取得 GPS 中...";
+
+        watchId = navigator.geolocation.watchPosition(pos => {
+            fetch('@Url.Action("JoinRoom", "Room")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `roomId=${rid}&tableNo=${tno}&userName=${name}&lat=${pos.coords.latitude}&lng=${pos.coords.longitude}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    document.getElementById('login-form').style.display = 'none';
+                    document.getElementById('stopBtn').style.display = 'block';
+                    document.getElementById('list-area').style.display = 'block';
+
+                    if(data.isTeacher) {
+                        document.getElementById('closeBtn').style.display = 'block';
+                        document.getElementById('status-bar').innerText = "🌟 你是房主 (老師模式)";
+                    } else {
+                        document.getElementById('status-bar').innerText = "✅ 位置分享中...";
+                    }
+                } else {
+                    alert(data.message);
+                    stopSharing();
+                }
+            });
+        }, err => {
+            alert("定位失敗！請確保手機已開啟 GPS 並授權瀏覽器使用位置。");
+        }, { enableHighAccuracy: true });
+
+        timer = setInterval(() => refreshList(rid, name), 3000);
+    }
+
+    function refreshList(rid, name) {
+        fetch(`@Url.Action("GetStatus", "Room")?roomId=${rid}&userName=${name}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.isClosed) {
+                document.getElementById('status-bar').innerText = "🛑 點名已結束 (已結案)";
+                document.getElementById('status-bar').classList.add('closed-msg');
+                document.getElementById('closeBtn').style.display = 'none';
+                stopSharing(false);
+            }
+
+            const container = document.getElementById('membersContainer');
+            container.innerHTML = '';
+            data.members.forEach(m => {
+                const item = document.createElement('div');
+                item.className = 'member-item';
+                let tag = m.IsTeacher ? '<span class="tag tag-teacher">中心點</span>' :
+                          (m.IsSuccess ? '<span class="tag tag-success">成功</span>' : '<span class="tag tag-fail">過遠</span>');
+                item.innerHTML = `<div><strong>[${m.TableNo}] ${m.UserName}</strong> ${tag}<br/><small>${m.IsTeacher?'':m.Distance+'m'}</small></div><div style="font-size:12px;color:#ccc;">${m.Time}</div>`;
+                container.appendChild(item);
+            });
+        });
+    }
+
+    function closeRoom() {
+        if (!confirm("確定要結案嗎？結案後學生將無法再報到。")) return;
+        const rid = document.getElementById('roomId').value.trim();
+        fetch('@Url.Action("CloseRoom", "Room")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `roomId=${rid}`
+        }).then(() => refreshList(rid, ""));
+    }
+
+    function stopSharing(reload = true) {
+        if (watchId) navigator.geolocation.clearWatch(watchId);
+        if (timer) clearInterval(timer);
+        if (reload) location.reload();
+    }
+    </script>
+</body>
+</html>

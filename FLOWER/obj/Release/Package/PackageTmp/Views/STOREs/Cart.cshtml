@@ -1,0 +1,65 @@
+﻿@model List<FLOWER.Models.CartItem>
+
+@{
+    ViewBag.Title = "購物車";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🛒 我的購物車</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">購物車是空的，快去選購商品吧！</div>
+    <div class="text-center">
+        @Html.ActionLink("返回商品小舖", "ITEM", "STOREs", null, new { @class = "btn btn-primary" })
+    </div>
+}
+else
+{
+    <div class="container">
+        <table class="table table-bordered table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>圖片</th>
+                    <th>商品名稱</th>
+                    <th>規格</th>
+                    <th>單價</th>
+                    <th>數量</th>
+                    <th>小計</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="width: 120px;">
+                            <img src="@Url.Content("~/Images/ITEM/" + item.ImageName)" class="img-thumbnail" style="height: 100px;" />
+                        </td>
+                        <td>@item.ProductName</td>
+                        <td>@item.ProductSpec</td>
+                        <td>NT$ @item.Price</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateQuantity", "STOREs", FormMethod.Post))
+                            {
+                                @Html.Hidden("id", item.ProductID)
+                                <input type="number" name="qty" value="@item.Quantity" min="1" class="form-control form-control-sm d-inline-block" style="width: 80px;" />
+                                <button type="submit" class="btn btn-sm btn-outline-success ml-1">更新</button>
+                            }
+                        </td>
+                        <td>NT$ @(item.Price * item.Quantity)</td>
+                        <td>
+                            @Html.ActionLink("刪除", "RemoveFromCart", "STOREs", new { id = item.ProductID }, new { @class = "btn btn-sm btn-outline-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-right">
+            <h5 class="text-danger">總金額：NT$ @Model.Sum(x => x.Price * x.Quantity)</h5>
+            @Html.ActionLink("結帳", "Checkout", "STOREs", null, new { @class = "btn btn-success" })
+            @Html.ActionLink("返回商品小舖", "ITEM", "STOREs", null, new { @class = "btn btn-secondary ml-2" })
+        </div>
+    </div>
+}

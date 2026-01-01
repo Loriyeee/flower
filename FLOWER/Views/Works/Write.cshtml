@@ -1,0 +1,58 @@
+﻿@model FLOWER.Models.Work
+
+@{
+    ViewBag.Title = "分享新作品";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header border-0 p-4 text-center" style="background: linear-gradient(135deg, #b85c85, #d63384);">
+                    <h3 class="text-white fw-bold mb-0">✨ 分享您的創意驚喜</h3>
+                </div>
+
+                <div class="card-body p-4 p-md-5" style="background-color: #ffffff;">
+                    @* 🚀 修正：enctype 必加，且不使用任何 JavaScript 攔截提交 *@
+                    @using (Html.BeginForm("Write", "Works", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">作品標題 *</label>
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control rounded-3", required = "required" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">分享者</label>
+                                @Html.TextBoxFor(m => m.Author, new { @class = "form-control rounded-3" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">作品分類</label>
+                                @Html.DropDownListFor(m => m.Category, (SelectList)ViewBag.CategoryList, "請選擇類別", new { @class = "form-select rounded-3" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">選擇上傳照片 *</label>
+                                <input type="file" name="upload" class="form-control rounded-3" accept="image/*" required />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">作品說明 *</label>
+                                @Html.TextAreaFor(m => m.Content, new { @class = "form-control rounded-4", rows = 6, required = "required" })
+                            </div>
+
+                            <div class="col-12 text-center mt-5">
+                                <button type="submit" class="btn text-white px-5 py-3 rounded-pill fw-bold shadow-sm" style="background: #b85c85;">
+                                    🚀 立即送出分享
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

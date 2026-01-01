@@ -1,0 +1,16 @@
+﻿@model FLOWER.Models.CheckInEvent
+
+@if (Model != null)
+{
+    <div class="rounded-4 shadow-sm mb-4 mx-3 px-3 py-2"
+         style="background: linear-gradient(90deg, #ffe4ec 0%, #fff0f5 100%);
+                border: 2px dashed #f5b5c7;">
+        <marquee behavior="scroll" direction="left" scrollamount="4" class="fw-semibold text-danger">
+            🌸💖 活動快訊來囉！💖🌸　
+            <a href="@Url.Action("CheckIn", "Card")" class="text-decoration-none text-danger mx-2 fw-bold">
+                🌼 @Model.Title 🌼 — @Model.Description 💗
+            </a>
+            🌷🎀 請立即前往參加喔！🎀🌷
+        </marquee>
+    </div>
+}

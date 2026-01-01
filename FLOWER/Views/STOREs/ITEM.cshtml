@@ -1,0 +1,90 @@
+﻿@model IEnumerable<FLOWER.Models.STORE>
+
+@{
+    ViewBag.Title = "商品小舖";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-image: url('/Images/ITEM/ITEM.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.95);
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+    .card-img-top {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        object-position: center center;
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    .card-title {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .btn-pink {
+        background-color: #ff91a4;
+        color: white;
+        border: none;
+    }
+
+        .btn-pink:hover {
+            background-color: #ff6f8e;
+            color: white;
+        }
+</style>
+
+<h2 class="text-center my-4">🌸 商品小舖 🌸</h2>
+
+<div class="container">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm rounded-4">
+                    <img src="@Url.Content("~/Images/ITEM/" + item.PICNAME)" class="card-img-top img-fluid" alt="@item.NAME" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@item.NAME</h5>
+                        <p class="card-text">規格：@item.SNAME</p>
+                        <p class="card-text text-danger fw-bold fs-5">NT$ @item.PRICE.ToString("N0")</p>
+                        <p class="card-text text-muted">@item.MARK</p>
+
+                        <div class="d-flex justify-content-between align-items-center gap-2 mt-3">
+                            <a href="@Url.Action("Details", "STOREs", new { id = item.ID })" class="btn btn-outline-primary btn-sm">🔍 詳細資訊</a>
+
+                            @using (Html.BeginForm("AddToCart", "STOREs", FormMethod.Post))
+                            {
+                                @Html.Hidden("id", item.ID)
+                                <button type="submit" class="btn btn-pink btn-sm">🛒 加入購物車</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

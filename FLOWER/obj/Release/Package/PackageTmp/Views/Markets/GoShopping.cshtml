@@ -1,0 +1,131 @@
+﻿@model IEnumerable<FLOWER.Models.Market>
+@{
+    ViewBag.Title = "逛市集去";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🌸 市集活動一覽 🌸</h2>
+
+<!-- 🔍 篩選表單 -->
+@using (Html.BeginForm("GoShopping", "Markets", FormMethod.Get))
+{
+    <div class="bg-light px-4 py-3 rounded-4 shadow-sm mb-4 d-flex align-items-center flex-wrap gap-3" style="max-width: 900px;">
+
+        <!-- 📅 日期 -->
+        <img src="https://img.icons8.com/color/48/calendar--v1.png" alt="日曆" style="width: 20px;" class="me-1" />
+        <label for="selectedDate" class="fw-semibold text-secondary me-1 mb-0">日期：</label>
+        <input type="date" name="selectedDate" id="selectedDate"
+               value="@ViewBag.SelectedDate"
+               class="form-control form-control-sm rounded-3 shadow-sm me-3"
+               style="width: 170px;" onchange="this.form.submit();" />
+
+        <!-- 📍 地區 -->
+        <img src="https://img.icons8.com/color/48/marker.png" alt="地區圖示" style="width: 20px;" class="me-1" />
+        <label for="selectedPlace" class="fw-semibold text-secondary me-1 mb-0">地區：</label>
+        @Html.DropDownList("selectedPlace", (SelectList)ViewBag.PlaceList, new
+        {
+            @class = "form-select form-select-sm rounded-3 shadow-sm",
+            style = "width: 180px;",
+            onchange = "this.form.submit();"
+        })
+
+        <!-- 🔄 顯示全部按鈕 -->
+        <a href="@Url.Action("GoShopping", "Markets")" class="btn btn-sm btn-outline-secondary ms-auto">
+            🔄 顯示全部
+        </a>
+    </div>
+}
+
+<!-- 🧾 篩選條件提示 -->
+@if (!string.IsNullOrEmpty(ViewBag.SelectedDate as string) || Request.QueryString["selectedPlace"] != null)
+{
+    <div class="alert alert-info shadow-sm">
+        🔍 目前篩選條件：
+        @if (!string.IsNullOrEmpty(ViewBag.SelectedDate as string))
+        {
+            <span class="me-3">📅 日期：<strong>@ViewBag.SelectedDate</strong></span>
+        }
+        @if (!string.IsNullOrEmpty(Request.QueryString["selectedPlace"]))
+        {
+            <span>📍 地區：<strong>@Request.QueryString["selectedPlace"]</strong></span>
+        }
+    </div>
+}
+
+<!-- 📸 市集活動卡片 -->
+<div class="container">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100 border-0 rounded-4 position-relative">
+
+                    <!-- 🔥 本週熱門 Badge -->
+                    @if (!string.IsNullOrEmpty(item.Mark) && item.Mark.ToLower() == "hot")
+                    {
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2 shadow-sm" style="font-size: 0.8rem;">
+                            🔥 本週熱門
+                        </span>
+                    }
+
+                    <!-- 照片區塊帶底色 -->
+                    <div style="background-color: #f8f9fa; padding: 10px;">
+                        <a href="@Url.Content("~/Images/Markets/" + item.ImagePath)" data-lightbox="market-gallery" data-title="@item.Title">
+                            <img src="@Url.Content("~/Images/Markets/" + item.ImagePath)" class="card-img-top"
+                                 alt="@item.Title"
+                                 style="max-height: 320px; object-fit: contain; width: 100%;" />
+                        </a>
+                    </div>
+
+                    <!-- 卡片內容 -->
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@item.Title</h5>
+                        <p class="card-text">@item.Content</p>
+                        <p class="text-muted small">📍 @item.Place | 📅 @item.Date</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- ❗ 查無資料提示 -->
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center mt-4">
+            😢 查無符合條件的市集活動
+        </div>
+    }
+</div>
+
+
+<!-- ❗ 查無資料提示 -->
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center mt-4">
+        😢 查無符合條件的市集活動
+    </div>
+}
+
+
+
+<!-- ❗ 查無資料提示 -->
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center mt-4">
+        😢 查無符合條件的市集活動
+    </div>
+}
+
+
+
+<!-- 背景圖片-->
+
+<style>
+    body {
+        background-image: url('/images/background_Shopping.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>

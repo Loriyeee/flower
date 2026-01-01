@@ -1,0 +1,378 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|d:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\flower2\\flower\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\dreamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\dreamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|d:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\flower2\\flower\\views\\dream\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\dream\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|d:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\flower2\\flower\\views\\works\\share.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\works\\share.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\workscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\workscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\works\\write.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\works\\write.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Vital\\AppData\\Local\\Temp\\.vsdbgsrc\\4c774b4b794a5f5b2421e30e61440fc1e2757b14e36ba0321ebad2feffdf31aa\\ModelMetadata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\points\\deposit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\points\\deposit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\pointscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\pointscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\room\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\room\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\gamescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\gamescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\game\\game.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\game\\game.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\views\\dream\\gallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\views\\dream\\gallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\flower\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}|FLOWER\\FLOWER.csproj|solutionrelative:flower\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Gallery\\Gallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FLOWER\\Views\\Gallery\\Gallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\GalleryController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FLOWER\\Controllers\\GalleryController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "FLOWER\\App_Start\\RouteConfig.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "FLOWER\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T06:18:38.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Dream\\Index.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Dream\\Index.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Dream\\Index.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Dream\\Index.cshtml",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAAACUBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T05:49:34.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Deposit.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Points\\Deposit.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Points\\Deposit.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Points\\Deposit.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Points\\Deposit.cshtml",
+              "ViewState": "AgIAAKAAAAAAAAAAAAAAANIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T01:56:10.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PointsController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\PointsController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\PointsController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\PointsController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\PointsController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAYwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T01:55:39.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAqwGEAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T08:35:13.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WorksController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\WorksController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\WorksController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\WorksController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\WorksController.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAYwH0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T02:29:36.531Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAAABgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-23T15:04:22.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DreamController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\DreamController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\DreamController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\DreamController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\DreamController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-29T08:30:56.927Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Share.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Works\\Share.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Works\\Share.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Works\\Share.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Works\\Share.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAAAHkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T02:11:50.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Write.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Works\\Write.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Works\\Write.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Works\\Write.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Works\\Write.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAADkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T02:10:58.937Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Site.css",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Content\\Site.css",
+              "RelativeDocumentMoniker": "FLOWER\\Content\\Site.css",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Content\\Site.css",
+              "RelativeToolTip": "FLOWER\\Content\\Site.css",
+              "ViewState": "AgIAAC0BAAAAAAAAAAAAAEgBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-30T05:12:31.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Web.config",
+              "RelativeDocumentMoniker": "FLOWER\\Web.config",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Web.config",
+              "RelativeToolTip": "FLOWER\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-12-30T03:35:03.489Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ModelMetadata.cs",
+              "DocumentMoniker": "C:\\Users\\Vital\\AppData\\Local\\Temp\\.vsdbgsrc\\4c774b4b794a5f5b2421e30e61440fc1e2757b14e36ba0321ebad2feffdf31aa\\ModelMetadata.cs",
+              "ToolTip": "C:\\Users\\Vital\\AppData\\Local\\Temp\\.vsdbgsrc\\4c774b4b794a5f5b2421e30e61440fc1e2757b14e36ba0321ebad2feffdf31aa\\ModelMetadata.cs [\u552F\u8B80]",
+              "ViewState": "AgIAACMBAAAAAAAAAAAowDwBAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T02:15:23.169Z",
+              "EditorCaption": " [\u552F\u8B80]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-29T08:09:09.313Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RoomController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\RoomController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\RoomController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\RoomController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\RoomController.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAYwHEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-29T09:30:17.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GamesController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\GamesController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\GamesController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\GamesController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\GamesController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T15:43:05.162Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Room\\Index.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Room\\Index.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Room\\Index.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Room\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T09:31:07.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Gallery.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Dream\\Gallery.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Dream\\Gallery.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Dream\\Gallery.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Dream\\Gallery.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAAJQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T08:53:42.072Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "game.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\GAME\\game.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\GAME\\game.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\GAME\\game.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\GAME\\game.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T01:17:20.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T09:35:54.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Gallery.cshtml",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Gallery\\Gallery.cshtml",
+              "RelativeDocumentMoniker": "FLOWER\\Views\\Gallery\\Gallery.cshtml",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Views\\Gallery\\Gallery.cshtml",
+              "RelativeToolTip": "FLOWER\\Views\\Gallery\\Gallery.cshtml",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAwLkAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T08:06:57.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "GalleryController.cs",
+              "DocumentMoniker": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\GalleryController.cs",
+              "RelativeDocumentMoniker": "FLOWER\\Controllers\\GalleryController.cs",
+              "ToolTip": "D:\\\u4E8C\u6280\u76F8\u95DC\u5831\u544A\\FLOWER2\\FLOWER\\Controllers\\GalleryController.cs",
+              "RelativeToolTip": "FLOWER\\Controllers\\GalleryController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-29T08:05:22.307Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

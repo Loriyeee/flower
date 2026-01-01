@@ -1,0 +1,52 @@
+﻿@model FLOWER.Models.Member
+@{
+    ViewBag.Title = "會員資料";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["Message"]</div>
+}
+
+<div class="container my-5">
+    <div class="card shadow-lg rounded-4">
+        <div class="card-header bg-light fs-4 fw-bold text-center">👤 我的會員資料</div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">帳號：</div>
+                <div class="col-sm-9">@Model.Account</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">姓名：</div>
+                <div class="col-sm-9">@Model.Name</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">Email：</div>
+                <div class="col-sm-9">@Model.Email</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">地址：</div>
+                <div class="col-sm-9">@Model.Address</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">LINE ID：</div>
+                <div class="col-sm-9">@Model.LineID</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">目前點數：</div>
+                <div class="col-sm-9">@Model.Points <span class="text-muted">點</span></div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 text-end fw-bold">點數到期日：</div>
+                <div class="col-sm-9">
+                    @(Model.PointsExpiryDate.HasValue ? Model.PointsExpiryDate.Value.ToString("yyyy-MM-dd") : "無期限")
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a class="btn btn-primary shadow-sm" href="@Url.Action("Edit", "Members")">✏️ 修改會員資料</a>
+            </div>
+        </div>
+    </div>
+</div>

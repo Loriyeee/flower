@@ -1,0 +1,211 @@
+﻿@model FLOWER.Models.Member
+@{
+    ViewBag.Title = "儲值點數";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="deposit-container">
+    <div class="balance-card">
+        <div class="label">當前帳戶點數</div>
+        <div class="balance-amount" id="currentBalance">@Model.Points</div>
+        <div class="unit">Points</div>
+    </div>
+
+    <h3 class="text-center mb-4" style="color: #d63384; font-weight: bold;">💎 選擇儲值方案</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="plan-card" onclick="confirmDeposit(1000)">
+                <div class="badge">熱門</div>
+                <div class="price">NT$ 1,000</div>
+                <div class="get-points">獲得 1,100 點</div>
+                <div class="bonus">加贈 100 點</div>
+                <button class="btn-deposit">立即儲值</button>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="plan-card featured" onclick="confirmDeposit(2000)">
+                <div class="badge">超值</div>
+                <div class="price">NT$ 2,000</div>
+                <div class="get-points">獲得 2,500 點</div>
+                <div class="bonus">加贈 500 點</div>
+                <button class="btn-deposit">立即儲值</button>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="plan-card winner" onclick="confirmDeposit(3000)">
+                <div class="badge">最划算</div>
+                <div class="price">NT$ 3,000</div>
+                <div class="get-points">獲得 4,000 點</div>
+                <div class="bonus">加贈 1,000 點</div>
+                <button class="btn-deposit">立即儲值</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .deposit-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding-bottom: 50px;
+    }
+
+    /* 餘額卡片 */
+    .balance-card {
+        background: linear-gradient(135deg, #d63384, #f8bbd0);
+        color: white;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 20px rgba(214, 51, 132, 0.2);
+    }
+
+        .balance-card .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .balance-card .balance-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+
+        .balance-card .unit {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+    /* 方案卡片 */
+    .plan-card {
+        background: white;
+        border: 2px solid #fce4ec;
+        border-radius: 20px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        cursor: pointer;
+        height: 100%;
+    }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: #d63384;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .plan-card .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #d63384;
+            color: white;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .plan-card .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .plan-card .get-points {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #d63384;
+        }
+
+        .plan-card .bonus {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+    .btn-deposit {
+        background: #333;
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 50px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .plan-card:hover .btn-deposit {
+        background: #d63384;
+    }
+
+    /* 特殊樣式 */
+    .featured {
+        border-color: #d63384;
+        background: #fff9fb;
+    }
+
+    .winner {
+        border: 2px dashed #d63384;
+    }
+</style>
+
+<script>
+    function confirmDeposit(amount) {
+        let getPoints = (amount == 1000) ? 1100 : (amount == 2000) ? 2500 : 4000;
+
+        Swal.fire({
+            title: '儲值確認',
+            html: `您選擇儲值 <b>NT$ ${amount}</b><br>將獲得 <b>${getPoints} 點數</b>`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#d63384',
+            confirmButtonText: '前往支付',
+            cancelButtonText: '取消'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                simulatePayment(amount);
+            }
+        });
+    }
+
+    function simulatePayment(amount) {
+        Swal.fire({
+            title: '模擬金流跳轉中...',
+            text: '正在與銀行連線，請勿關閉視窗',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        // 模擬 2 秒支付時間
+        setTimeout(() => {
+            fetch('@Url.Action("ProcessDeposit", "Points")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `amount=${amount}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        title: '儲值完成！',
+                        text: `已成功入帳 ${data.added} 點！`,
+                        icon: 'success',
+                        confirmButtonColor: '#d63384'
+                    }).then(() => {
+                        // 更新畫面上顯示的餘額
+                        document.getElementById('currentBalance').innerText = data.newTotal;
+                    });
+                } else {
+                    Swal.fire('失敗', data.message, 'error');
+                }
+            });
+        }, 2000);
+    }
+</script>

@@ -1,0 +1,89 @@
+﻿@model FLOWER.Models.Member
+@{
+    ViewBag.Title = "修改會員資料";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // 下拉選單角色
+    var roles = new List<SelectListItem>
+{
+        new SelectListItem { Text = "一般會員", Value = "Member" },
+        new SelectListItem { Text = "店家", Value = "Store" },
+        new SelectListItem { Text = "管理員", Value = "Admin" }
+    };
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow rounded-4">
+                <div class="card-header text-center fs-4 fw-bold bg-light">✏️ 修改會員資料</div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <!-- ✅ 原密碼 -->
+                        <div class="mb-3">
+                            <label class="form-label">原密碼 <span class="text-danger">*</span></label>
+                            <input type="password" name="OldPassword" class="form-control" required />
+                            @Html.ValidationMessage("OldPassword", "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- ✅ 新密碼 -->
+                        <div class="mb-3">
+                            <label class="form-label">新密碼（可留空）</label>
+                            <input type="password" name="NewPassword" id="NewPassword" class="form-control" />
+                        </div>
+
+                        <!-- ✅ 確認新密碼 -->
+                        <div class="mb-3">
+                            <label class="form-label">確認新密碼</label>
+                            <input type="password" name="ConfirmPassword" id="ConfirmPassword" class="form-control" />
+                            <div id="passwordMismatchMsg" class="text-danger mt-1" style="display: none;">新密碼與確認密碼不一致</div>
+                        </div>                                     
+
+                        <!-- ✅ Email -->
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Email)
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- ✅ 地址 -->
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Address)
+                            @Html.TextBoxFor(m => m.Address, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- ✅ LINE ID -->
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.LineID)
+                            @Html.TextBoxFor(m => m.LineID, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.LineID, "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">儲存修改</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const newPwd = document.getElementById("NewPassword");
+        const confirmPwd = document.getElementById("ConfirmPassword");
+        const msg = document.getElementById("passwordMismatchMsg");
+
+        document.querySelector("form").addEventListener("submit", function (e) {
+            if (newPwd.value !== "" && newPwd.value !== confirmPwd.value) {
+                msg.style.display = "block";
+                e.preventDefault(); // 阻止送出表單
+            } else {
+                msg.style.display = "none";
+            }
+        });
+    </script>
+}

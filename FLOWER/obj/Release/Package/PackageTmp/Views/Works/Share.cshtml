@@ -1,0 +1,122 @@
+﻿@model IEnumerable<FLOWER.Models.Work>
+@using FLOWER.Models
+
+@{
+    ViewBag.Title = "創意作品牆";
+    var user = Session["member"] as Member;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #b85c85;">🌈 創意作品牆</h2>
+        <a href="@Url.Action("Write", "Works")" class="btn text-white px-4 py-2 shadow-sm" style="background: #b85c85; border-radius: 30px;">
+            <i class="bi bi-plus-lg"></i> 分享新作品
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm work-card position-relative" style="border-radius: 20px; overflow: hidden;">
+
+                    @if (user != null && user.Role == "Admin")
+                    {
+                        <div class="position-absolute" style="top: 15px; right: 15px; z-index: 100;">
+                            @using (Html.BeginForm("Delete", "Works", new { id = item.Id }, FormMethod.Post, new { id = "deleteForm_" + item.Id }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="button" class="btn btn-danger btn-sm rounded-circle shadow" onclick="btnDeleteClicked('@item.Id')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            }
+                        </div>
+                    }
+
+                    <div class="position-relative overflow-hidden" style="height: 280px; background-color: #fcfcfc; display: flex; align-items: center; justify-content: center;">
+                        <img src="@item.ImagePath" class="w-100 h-100" style="object-fit: contain; padding: 10px;" alt="作品圖" />
+                    </div>
+
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold text-dark">@item.Title</h5>
+                        <p class="text-muted small">@item.Author ｜ @item.CreateTime.ToString("yyyy/MM/dd")</p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <button type="button" class="btn btn-link p-0 text-decoration-none hvr-pop" onclick="likeWork(@item.Id, this)">
+                                <i class="bi bi-heart-fill text-danger fs-4"></i>
+                                @* 🚀 修正：直接讀取 item.Rating，不使用 ?? 0 *@
+                                <span class="ms-1 fw-bold text-dark rating-count">@item.Rating</span>
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-pink rounded-pill px-3" onclick="showMsg('@item.Title', '@Html.Encode(item.Content?.Replace("\n", "<br>"))')">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function likeWork(workId, btnElement) {
+        btnElement.style.pointerEvents = 'none';
+        fetch('@Url.Action("Like", "Works")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'id=' + workId
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const countSpan = btnElement.querySelector('.rating-count');
+                countSpan.innerText = data.newCount;
+                btnElement.classList.add('liked-animate');
+                setTimeout(() => btnElement.classList.remove('liked-animate'), 300);
+            }
+        })
+        .finally(() => { btnElement.style.pointerEvents = 'auto'; });
+    }
+
+    function showMsg(title, content) {
+        Swal.fire({ title: title, html: `<div class="text-start">${content}</div>`, confirmButtonColor: '#b85c85' });
+    }
+
+    function btnDeleteClicked(id) {
+        Swal.fire({ title: '確定刪除？', icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: '確定' }).then((r) => {
+            if (r.isConfirmed) document.getElementById('deleteForm_' + id).submit();
+        });
+    }
+</script>
+
+<style>
+    .work-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(184, 92, 133, 0.15) !important;
+    }
+
+    .btn-outline-pink {
+        border-color: #b85c85;
+        color: #b85c85;
+    }
+
+        .btn-outline-pink:hover {
+            background-color: #b85c85;
+            color: white;
+        }
+
+    .hvr-pop {
+        transition: 0.2s;
+        border: none;
+        background: none;
+    }
+
+        .hvr-pop:active {
+            transform: scale(1.4);
+        }
+
+    .liked-animate i {
+        color: #ff0000 !important;
+        transition: 0.3s;
+    }
+</style>

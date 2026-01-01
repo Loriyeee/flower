@@ -1,0 +1,42 @@
+﻿@model FLOWER.Models.Comment
+@{
+    ViewBag.Title = "刪除留言確認";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = Session["member"] as FLOWER.Models.Member;
+}
+
+@if (user == null || user.Role != "Admin")
+{
+    <div class="alert alert-danger text-center mt-5">
+        ⛔ 無權限進入此頁面
+    </div>
+    return;
+}
+
+<h3 class="text-danger text-center mt-4">⚠️ 確定要刪除此筆留言？</h3>
+
+<div class="container mt-4 bg-light p-4 rounded shadow-sm" style="max-width: 700px;">
+    <dl class="row">
+        <dt class="col-sm-3">姓名</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">分類</dt>
+        <dd class="col-sm-9">@Model.Category</dd>
+
+        <dt class="col-sm-3">內容</dt>
+        <dd class="col-sm-9">@Model.Content</dd>
+
+        <dt class="col-sm-3">留言時間</dt>
+        <dd class="col-sm-9">@Model.CreateTime</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="text-center">
+            @Html.HiddenFor(model => model.Id)
+            <input type="submit" value="確認刪除" class="btn btn-danger" />
+            <a href="@Url.Action("BackendList")" class="btn btn-secondary ms-3">取消</a>
+        </div>
+    }
+</div>

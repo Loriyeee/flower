@@ -1,0 +1,31 @@
+﻿@model FLOWER.Models.ORDER
+
+@{
+    ViewBag.Title = "刪除訂單確認";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="text-center text-danger mb-4">⚠ 確定要刪除此筆訂製資料嗎？</h2>
+
+    <table class="table table-bordered">
+        <tr><th>姓名</th><td>@Model.NAME</td></tr>
+        <tr><th>電話</th><td>@Model.TEL</td></tr>
+        <tr><th>Email</th><td>@Model.MAIL</td></tr>
+        <tr><th>需求日期</th><td>@(Model.DEMAND_DATE?.ToString("yyyy-MM-dd"))</td></tr>
+        <tr><th>份數</th><td>@Model.QTY</td></tr>
+        <tr><th>預算</th><td>@Model.PRICE</td></tr>
+        <tr><th>備註</th><td>@Model.MEMO</td></tr>
+    </table>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ID)
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger px-4">確認刪除</button>
+            @Html.ActionLink("取消", "Order_backend", null, new { @class = "btn btn-outline-secondary ms-3" })
+        </div>
+    }
+</div>

@@ -1,0 +1,50 @@
+﻿@model FLOWER.Models.CartOrder
+@{
+    ViewBag.Title = "訂單完成";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🎉 訂單完成</h2>
+
+<div class="alert alert-success text-center">
+    ✅ 訂單已建立成功！<br />
+    請於三日內匯款至：<strong>玉山銀行（代號808） 123456789</strong>，<br />
+    戶名：<strong>森織花坊</strong>，匯款後請通知我們以便出貨。
+</div>
+
+<div class="mb-4">
+    <h5>📦 訂單編號：@Model.Id</h5>
+    <p>訂購人：@Model.Member.Name (@Model.Member.Account)</p>
+    <p>訂單日期：@Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+    <p>目前狀態：@Model.OrderStatus</p>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>商品</th>
+            <th>規格</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.ProductSpec</td>
+                <td>NT$ @item.Price.ToString("N0")</td>
+                <td>@item.Quantity</td>
+                <td>NT$ @( (item.Price * item.Quantity).ToString("N0") )</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-right">
+    <h5>🧮 原價總金額：NT$ @( (Model.TotalAmount + Model.UsedPoints).ToString("N0") )</h5>
+    <h5>🎁 使用點數折抵：@Model.UsedPoints.ToString("N0") 點</h5>
+    <h4>💰 實付金額：<strong>NT$ @Model.TotalAmount.ToString("N0")</strong></h4>
+</div>

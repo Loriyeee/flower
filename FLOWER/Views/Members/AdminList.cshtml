@@ -1,0 +1,39 @@
+﻿@model IEnumerable<FLOWER.Models.Member>
+@{
+    ViewBag.Title = "會員資料維護";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="my-4">會員管理</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>帳號</th>
+            <th>姓名</th>
+            <th>角色</th>
+            <th>Email</th>
+            <th>點數</th>
+            <th>到期日</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Account</td>
+                <td>@m.Name</td>
+                <td>@m.Role</td>
+                <td>@m.Email</td>
+                <td>@m.Points</td>
+                <td>@(m.PointsExpiryDate?.ToString("yyyy-MM-dd") ?? "")</td>
+                <td>
+                    <a href="@Url.Action("AdminEdit", "Members", new { id = m.Id })" class="btn btn-sm btn-primary">編輯</a>
+                    <a href="@Url.Action("AdminDelete", "Members", new { id = m.Id })" class="btn btn-sm btn-danger ms-2">刪除</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

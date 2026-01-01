@@ -1,0 +1,88 @@
+﻿@model FLOWER.Models.ORDER
+
+@{
+    ViewBag.Title = "編輯訂單";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">📝 編輯訂單資料</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.ID)
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">姓名</label>
+        @Html.TextBoxFor(m => m.NAME, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.NAME, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">電話</label>
+        @Html.TextBoxFor(m => m.TEL, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">LINE</label>
+        @Html.TextBoxFor(m => m.LINE, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">MAIL</label>
+        @Html.TextBoxFor(m => m.MAIL, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">需求日期</label>
+        @Html.TextBoxFor(m => m.DEMAND_DATE, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">聯絡時間</label>
+        @Html.TextBoxFor(m => m.TIME, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">類別</label>
+        @Html.TextBoxFor(m => m.KIND, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">份數</label>
+        @Html.TextBoxFor(m => m.QTY, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">預算</label>
+        @Html.TextBoxFor(m => m.PRICE, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-12">
+        <label class="form-label">備註</label>
+        @Html.TextAreaFor(m => m.MEMO, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <div class="col-md-12">
+        <label class="form-label">自訂項目</label>
+        @Html.TextBoxFor(m => m.CUSTOM_ITEMS, new { @class = "form-control" })
+    </div>
+
+    <div class="col-md-3">
+        <div class="form-check mt-4">
+            @Html.CheckBox("IsClosed", Model.CloseCode == "Y", new { @class = "form-check-input" })
+            <label class="form-check-label">✅ 此訂單已結案</label>
+        </div>
+    </div>
+
+
+    <div class="col-12 text-center mt-4">
+        <button type="submit" class="btn btn-success px-4">儲存變更</button>
+        @Html.ActionLink("取消", "Order_backend", null, new { @class = "btn btn-outline-secondary ms-3" })
+    </div>
+</div>
+    }
+</div>

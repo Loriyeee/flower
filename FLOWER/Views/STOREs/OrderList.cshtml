@@ -1,0 +1,48 @@
+﻿@model IEnumerable<FLOWER.Models.CartOrder>
+
+@{
+    ViewBag.Title = "我的訂單";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">📦 我的歷史訂單</h2>
+
+
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">尚無訂單紀錄。</div>
+}
+else
+{
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>訂單編號</th>
+                <th>訂單日期</th>
+                <th>商品總金額</th>
+                <th>使用點數</th>
+                <th>付款金額</th>
+                <th>狀態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.OrderDate.ToString("yyyy/MM/dd HH:mm")</td>
+                    <td>NT$ @( (order.TotalAmount + order.UsedPoints).ToString("N0") )</td>
+                    <td>@order.UsedPoints 點</td>
+                    <td>NT$ @order.TotalAmount.ToString("N0")</td>
+                    <td>@order.OrderStatus</td>
+                    <td>
+                        @Html.ActionLink("查看", "OrderResult", "STOREs", new { id = order.Id }, new { @class = "btn btn-sm btn-primary" })
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}

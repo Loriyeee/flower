@@ -1,0 +1,51 @@
+﻿@model FLOWER.Models.CheckInEvent
+@{
+    ViewBag.Title = "✏️ 編輯活動";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5" style="max-width: 600px;">
+    <h3 class="text-center mb-4">✏️ 編輯活動資料</h3>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+
+        if (!ViewData.ModelState.IsValid)  // ✅ 這裡改為純 C# 判斷
+        {
+            <div class="alert alert-warning">
+                請檢查欄位是否填寫正確。
+            </div>
+        }
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Title)
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", required = "required", placeholder = "請輸入活動主題" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Description)
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 3, placeholder = "活動描述，可留空" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Code)
+            @Html.TextBoxFor(m => m.Code, new { @class = "form-control", required = "required", placeholder = "請輸入活動密碼" })
+        </div>
+
+        <div class="row mb-3">
+            <div class="col">
+                @Html.LabelFor(m => m.StartDate)
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", required = "required" })
+            </div>
+            <div class="col">
+                @Html.LabelFor(m => m.EndDate)
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", required = "required" })
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">💾 儲存變更</button>
+        <a href="@Url.Action("EventList", "Card")" class="btn btn-outline-secondary w-100 mt-2">返回列表</a>
+    }
+</div>

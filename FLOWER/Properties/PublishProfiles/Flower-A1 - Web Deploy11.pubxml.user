@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+此檔案由您的 Web 專案發佈/封裝處理序使用。您可以藉由編輯此 MSBuild 檔案，
+自訂此處理序的行為。若要深入了解，請前往 https://go.microsoft.com/fwlink/?LinkID=208121。 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAANCxw5R+ac0CVEjDLgy8RegAAAAACAAAAAAAQZgAAAAEAACAAAABmJo3AjsU5pBPFDyCMChu/bRWNk/qSUKFGZfOzr1uZhgAAAAAOgAAAAAIAACAAAABDe1jwCxbUgaiB/h1SmoUFWfjUx+KlqQYD3iRZsX8gdYAAAAAQ/0BO4XoZUgaoEUltxZBKBjh2SQARZmT02bvsG08IUuulRfcER1rVDCjLF2GsxeOp2NDX7uM9isHRV3zlAAqm6WR7H8O+KVYd2HtQlkY+2JPt4Nf6E4n0Q2oSYyFQI710xt4C/nWv92pRHcD9yMqkZIXXH4uMIi1uDSvCLLc2O0AAAABniZ7ltyddwBj4dnM8MZt6iv9I9tWTIej7B+sY2NULrZkH0rK4k9oaBLe4MpLR0ZRRHRK8sWLpnj4Pjl7lBC5k</EncryptedPassword>
+    <History>True|2025-12-30T06:50:17.3004693Z||;True|2025-12-30T14:49:42.6197975+08:00||;True|2025-12-30T14:20:24.4413183+08:00||;True|2025-12-30T13:59:10.5081860+08:00||;True|2025-12-30T13:58:47.7168973+08:00||;True|2025-12-30T13:43:55.0853266+08:00||;True|2025-12-30T13:39:45.3785104+08:00||;True|2025-12-30T13:38:20.1415478+08:00||;True|2025-12-30T13:25:12.4152987+08:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

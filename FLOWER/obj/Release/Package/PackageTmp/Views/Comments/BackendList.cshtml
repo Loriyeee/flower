@@ -1,0 +1,56 @@
+﻿@model IEnumerable<FLOWER.Models.Comment>
+@{
+    ViewBag.Title = "留言後台管理";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">💬 留言管理後台</h2>
+
+<div class="container">
+    <table class="table table-bordered table-hover bg-white shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>姓名</th>
+                <th>分類</th>
+                <th>留言內容</th>
+                <th>留言時間</th>
+                <th>評分</th>
+                <th>圖片</th>
+                <th>管理</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td>@item.Content</td>
+                    <td>@item.CreateTime.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= item.Rating)
+                            {
+                                @:★
+                            }
+                            else
+                            {
+                                @:☆
+                            }
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@Url.Content(item.ImagePath)" style="width: 80px;" />
+                        }
+                    </td>
+                    <td>
+                        @Html.ActionLink("刪除", "Delete", new { id = item.Id }, new { @class = "btn btn-danger btn-sm", onclick = "return confirm('確定要刪除這筆留言嗎？');" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

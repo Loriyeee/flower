@@ -1,0 +1,55 @@
+﻿@model FLOWER.Models.CheckInWinner
+@{
+    ViewBag.Title = "✏️ 編輯得獎紀錄";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5" style="max-width: 600px;">
+    <h3 class="text-center mb-4">✏️ 編輯得獎紀錄</h3>
+
+    <div class="card p-4 shadow rounded-4">
+        <div class="mb-3">
+            <label class="form-label fw-bold">活動名稱：</label>
+            <div class="form-control-plaintext">
+                @((ViewBag.Event as FLOWER.Models.CheckInEvent)?.Title)
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">會員帳號：</label>
+            <div class="form-control-plaintext">
+                @((ViewBag.Member as FLOWER.Models.Member)?.Account)
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">會員姓名：</label>
+            <div class="form-control-plaintext">
+                @((ViewBag.Member as FLOWER.Models.Member)?.Name)
+            </div>
+        </div>
+
+        @using (Html.BeginForm("WinnerEdit", "Card", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+            @Html.HiddenFor(m => m.EventId)
+            @Html.HiddenFor(m => m.MemberId)
+
+            <div class="mb-3">
+                <label class="form-label">獎品內容：</label>
+                @Html.TextBoxFor(m => m.Prize, new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">點數（如有）：</label>
+                @Html.TextBoxFor(m => m.Point, new { @class = "form-control", type = "number", min = "0" })
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary">💾 儲存修改</button>
+                <a href="@Url.Action("WinnerManageByEvent", "Card", new { id = Model.EventId })" class="btn btn-secondary ms-2">↩ 返回</a>
+            </div>
+        }
+    </div>
+</div>

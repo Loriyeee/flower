@@ -1,0 +1,430 @@
+﻿@{
+    ViewBag.Title = "隨手畫創意";
+    ViewBag.HideMenu = true;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>隨手畫創意</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background: #f4f4f4;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        .draw-layout {
+            display: flex;
+            height: 100vh;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .canvas-frame {
+            border: 4px solid #333;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #drawCanvas {
+            display: block;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* 預覽層：拉圖形時顯示暫時的線條 */
+        #tempCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .tool-panel {
+            width: 160px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            overflow-y: auto;
+        }
+
+        .tool-btn {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-decoration: none; /* 針對連結型按鈕 */
+            color: #333;
+        }
+
+            .tool-btn:active {
+                transform: scale(0.95);
+            }
+
+            .tool-btn.active {
+                background: #007AFF;
+                color: #fff;
+                border-color: #007AFF;
+            }
+
+            .tool-btn.primary {
+                background: #28a745;
+                color: #fff;
+                border: none;
+                margin-top: 5px;
+            }
+
+            /* ✅ 特別強調回首頁按鈕的樣式 */
+            .tool-btn.home {
+                background: #6c757d;
+                color: #fff;
+                margin-top: auto; /* 推到底部 */
+                border: none;
+            }
+
+                .tool-btn.home:hover {
+                    background: #5a6268;
+                }
+
+        .shape-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 5px 0;
+        }
+
+        .color {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+            .color.active {
+                border-color: #007AFF;
+                transform: scale(1.1);
+            }
+
+        #colorPicker {
+            width: 24px;
+            height: 24px;
+            border: none;
+            padding: 0;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        #rotateMask, #loadingMask {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+        }
+
+        #rotateMask {
+            background: rgba(0,0,0,0.9);
+            font-size: 20px;
+        }
+
+            #rotateMask span {
+                font-size: 50px;
+                margin-bottom: 20px;
+                display: block;
+            }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="rotateMask">
+        <span>🔄</span>請將手機轉為橫式<br />開啟精彩畫布
+    </div>
+
+    <div id="loadingMask" style="display:none">
+        <div class="spinner"></div>
+        <span>正在準備分享作品...</span>
+    </div>
+
+    <div class="draw-layout">
+        <div class="canvas-area">
+            <div class="canvas-frame">
+                <canvas id="drawCanvas"></canvas>
+                <canvas id="tempCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="tool-panel">
+            <button id="saveBtn" class="tool-btn primary">📤 分享 LINE</button>
+
+            <div style="font-size: 12px; color: #666; font-weight: bold; margin-top:5px;">繪圖模式</div>
+            <div class="shape-group">
+                <button class="tool-btn mode-btn active" data-mode="brush">🖊️ 畫筆</button>
+                <button class="tool-btn mode-btn" data-mode="rect">⬜ 正方</button>
+                <button class="tool-btn mode-btn" data-mode="circle">⭕ 圓形</button>
+                <button class="tool-btn mode-btn" data-mode="triangle">△ 三角</button>
+            </div>
+
+            <select id="lineWidth">
+                <option value="3">細線條</option>
+                <option value="6" selected>中線條</option>
+                <option value="12">粗線條</option>
+            </select>
+
+            <div class="color-row">
+                <div class="color active" style="background:black" data-color="black"></div>
+                <div class="color" style="background:red" data-color="red"></div>
+                <div class="color" style="background:#00D215" data-color="#00D215"></div>
+                <div class="color" style="background:blue" data-color="blue"></div>
+                <input type="color" id="colorPicker" title="自訂顏色">
+            </div>
+
+            <button id="clearBtn" class="tool-btn">🧹 全部清除</button>
+            <button class="tool-btn" onclick="location.href='@Url.Action("Gallery","Dream")'">🎨 作品牆</button>
+
+            <a href="@Url.Action("Index", "Home")" class="tool-btn home">🏠 回到首頁</a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('drawCanvas');
+        const ctx = canvas.getContext('2d');
+        const tempCanvas = document.getElementById('tempCanvas');
+        const tctx = tempCanvas.getContext('2d');
+        const frame = document.querySelector('.canvas-frame');
+        const loading = document.getElementById('loadingMask');
+
+        let isDrawing = false;
+        let startP = { x: 0, y: 0 };
+        let currentMode = 'brush';
+        let currentColor = '#000000';
+        let currentWidth = 6;
+        let canDraw = false;
+
+        function initCanvas() {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function checkOrientation() {
+            const isPortrait = window.innerHeight > window.innerWidth;
+            const isPC = window.innerWidth > 1024; // 🚀 判斷是否為電腦版
+
+            // 如果是電腦版，就不顯示「請轉橫式」的遮罩
+            document.getElementById('rotateMask').style.display = (isPortrait && !isPC) ? "flex" : "none";
+            canDraw = isPC || !isPortrait;
+            if (canDraw) setTimeout(resizeCanvas, 100);
+        }
+
+        function resizeCanvas() {
+            const maxW = window.innerWidth - 200, maxH = window.innerHeight - 40;
+            let w = maxW, h = w * 9 / 16;
+            if (h > maxH) { h = maxH; w = h * 16 / 9; }
+
+            const tempImg = canvas.toDataURL();
+            [canvas, tempCanvas].forEach(c => { c.width = w; c.height = h; });
+            frame.style.width = w + 'px'; frame.style.height = h + 'px';
+
+            initCanvas();
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, w, h);
+            img.src = tempImg;
+        }
+
+        window.addEventListener('resize', checkOrientation);
+        checkOrientation();
+
+        // 🚀 修正：同時抓取「滑鼠」與「手機觸控」的座標，解決電腦版沒反應的問題
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            // 如果 e.clientX 有值，代表是滑鼠；否則抓手機的 e.touches
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        canvas.addEventListener('pointerdown', e => {
+            if (!canDraw) return;
+            isDrawing = true;
+            startP = getPos(e);
+            if (currentMode === 'brush') {
+                ctx.beginPath();
+                ctx.moveTo(startP.x, startP.y);
+            }
+        });
+
+        window.addEventListener('pointermove', e => {
+            if (!isDrawing) return;
+            const nowP = getPos(e);
+
+            if (currentMode === 'brush') {
+                ctx.lineTo(nowP.x, nowP.y);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = currentWidth;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            } else {
+                tctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+                drawShape(tctx, startP, nowP, currentMode);
+            }
+        });
+
+        window.addEventListener('pointerup', e => {
+            if (!isDrawing) return;
+            isDrawing = false;
+            if (currentMode !== 'brush') {
+                const nowP = getPos(e);
+                tctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+                drawShape(ctx, startP, nowP, currentMode);
+            }
+        });
+
+        function drawShape(context, p1, p2, mode) {
+            context.strokeStyle = currentColor;
+            context.lineWidth = currentWidth;
+            context.lineCap = 'round';
+            context.lineJoin = 'round';
+            context.beginPath();
+
+            if (mode === 'rect') {
+                context.strokeRect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y);
+            } else if (mode === 'circle') {
+                let r = Math.sqrt(Math.pow(p2.x - p1.x, 2) + Math.pow(p2.y - p1.y, 2));
+                context.arc(p1.x, p1.y, r, 0, Math.PI * 2);
+                context.stroke();
+            } else if (mode === 'triangle') {
+                context.moveTo(p1.x + (p2.x - p1.x) / 2, p1.y);
+                context.lineTo(p1.x, p2.y);
+                context.lineTo(p2.x, p2.y);
+                context.closePath();
+                context.stroke();
+            }
+        }
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMode = btn.dataset.mode;
+            };
+        });
+
+        document.querySelectorAll('.color').forEach(el => {
+            el.onclick = () => {
+                document.querySelector('.color.active')?.classList.remove('active');
+                el.classList.add('active');
+                currentColor = el.dataset.color;
+            };
+        });
+        document.getElementById('colorPicker').oninput = e => {
+            currentColor = e.target.value;
+            document.querySelector('.color.active')?.classList.remove('active');
+        };
+        document.getElementById('lineWidth').onchange = e => currentWidth = e.target.value;
+        document.getElementById('clearBtn').onclick = () => confirm("確定要清空畫布嗎？") && initCanvas();
+
+        document.getElementById('saveBtn').onclick = async () => {
+            if (!confirm("確定要分享目前的作品到 LINE 嗎？")) return;
+
+            loading.style.display = "flex";
+            try {
+                const res = await fetch("@Url.Action("SaveImage", "Dream")", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: "imageBase64=" + encodeURIComponent(canvas.toDataURL("image/png"))
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const text = encodeURIComponent("這是我畫的作品，快來看看！");
+                    const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(data.url)}&text=${text}`;
+
+                    const shareWin = window.open(lineUrl, '_blank');
+                    if(!shareWin || shareWin.closed || typeof shareWin.closed == 'undefined') {
+                        window.location.href = lineUrl;
+                    }
+                } else {
+                    alert("儲存失敗");
+                }
+            } catch (e) { alert("發生錯誤"); }
+            loading.style.display = "none";
+        };
+    </script>
+</body>
+</html>

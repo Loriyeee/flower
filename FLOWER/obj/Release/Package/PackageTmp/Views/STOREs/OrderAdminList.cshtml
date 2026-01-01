@@ -1,0 +1,71 @@
+﻿@model List<FLOWER.Models.CartOrder>
+@{
+    ViewBag.Title = "訂單管理";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🧾 訂單管理</h2>
+
+<div class="mb-3">
+    <label class="mr-2">訂單狀態：</label>
+    <div class="btn-group" role="group" aria-label="訂單狀態篩選">
+        @{
+            var currentStatus = Request.QueryString["status"] ?? "";
+        }
+
+        <a href="@Url.Action("OrderAdminList", new { status = "" })"
+           class="btn @(string.IsNullOrEmpty(currentStatus) ? "btn-dark" : "btn-outline-dark")">全部</a>
+
+        <a href="@Url.Action("OrderAdminList", new { status = "待付款" })"
+           class="btn @(currentStatus == "待付款" ? "btn-success" : "btn-outline-success")">待付款</a>
+
+        <a href="@Url.Action("OrderAdminList", new { status = "已付款" })"
+           class="btn @(currentStatus == "已付款" ? "btn-danger" : "btn-outline-danger")">已付款</a>
+
+        <a href="@Url.Action("OrderAdminList", new { status = "已出貨" })"
+           class="btn @(currentStatus == "已出貨" ? "btn-info" : "btn-outline-info")">已出貨</a>
+
+        <a href="@Url.Action("OrderAdminList", new { status = "已取消" })"
+           class="btn @(currentStatus == "已取消" ? "btn-secondary" : "btn-outline-secondary")">已取消</a>
+
+        <a href="@Url.Action("OrderAdminList", new { status = "已完成" })"
+           class="btn @(currentStatus == "已完成" ? "btn-danger" : "btn-outline-danger")">已完成</a>
+
+
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">目前沒有任何訂單。</div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>訂單編號</th>
+                <th>會員名稱</th>
+                <th>訂單日期</th>
+                <th>總金額</th>
+                <th>狀態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Member.Name</td>
+                    <td>@order.OrderDate.ToString("yyyy/MM/dd HH:mm")</td>
+                    <td>NT$ @order.TotalAmount</td>
+                    <td>@order.OrderStatus</td>
+                    <td>
+                        @Html.ActionLink("🔍 查看明細", "OrderAdminDetail", new { id = order.Id }, new { @class = "btn btn-outline-info btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

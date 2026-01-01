@@ -1,0 +1,118 @@
+﻿@model FLOWER.Models.ORDER
+
+@{
+    ViewBag.Title = "專屬訂製";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">🌸 專屬訂製表單 🌸</h2>
+
+    @if (TempData["PostMessage"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["PostMessage"]</div>
+    }
+
+    @using (Html.BeginForm("Make", "ORDERs", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="row g-3">
+            <!-- 各欄位照之前版本填寫 -->
+            <div class="col-md-6">
+                <label class="form-label">姓名</label>
+                @Html.TextBoxFor(m => m.NAME, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.NAME, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">電話</label>
+                @Html.TextBoxFor(m => m.TEL, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.TEL, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">LINE</label>
+                @Html.TextBoxFor(m => m.LINE, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                @Html.TextBoxFor(m => m.MAIL, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">需求日期</label>
+                @Html.TextBoxFor(m => m.DEMAND_DATE, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">聯絡時間</label>
+                @Html.DropDownListFor(m => m.TIME, new SelectList(new[] {
+                    new { Value = "09:00~12:00", Text = "09:00~12:00" },
+                    new { Value = "12:00~18:00", Text = "12:00~18:00" },
+                    new { Value = "18:00~20:00", Text = "18:00~20:00" }
+                }, "Value", "Text"), "-- 請選擇 --", new { @class = "form-select" })
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">需求項目</label><br />
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="CUSTOM_ITEMS" value="婚宴" />
+                    <label class="form-check-label">婚宴</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="CUSTOM_ITEMS" value="慶生小物" />
+                    <label class="form-check-label">慶生小物</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="CUSTOM_ITEMS" value="伴手禮" />
+                    <label class="form-check-label">伴手禮</label>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">類別</label>
+                @Html.TextBoxFor(m => m.KIND, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">預計份數</label>
+                @Html.TextBoxFor(m => m.QTY, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">預算單價</label>
+                @Html.TextBoxFor(m => m.PRICE, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">設計需求</label>
+                @Html.TextAreaFor(m => m.MEMO, new { @class = "form-control", rows = 3 })
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-primary">送出訂製</button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+<!-- 背景圖片-->
+
+<style>
+    body {
+        background-image: url('/images/background_Make.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>

@@ -1,0 +1,117 @@
+﻿@model IEnumerable<FLOWER.Models.Comment>
+@{
+    ViewBag.Title = "留言列表";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = Session["member"] as FLOWER.Models.Member;
+}
+
+<h2 class="text-center my-4">🌼 留言回饋 🌼</h2>
+
+<div class="container">
+    <!-- 🔽 分類篩選 + 我要留言按鈕 -->
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            @using (Html.BeginForm("List", "Comments", FormMethod.Get))
+            {
+                <label class="me-2 fw-semibold">選擇分類：</label>
+                @Html.DropDownList("category", ViewBag.Categories as SelectList, new
+                {
+                    onchange = "this.form.submit()",
+                    @class = "form-select d-inline w-auto"
+                })
+            }
+        </div>
+
+        <div>
+            <a class="btn px-4 py-2 fw-semibold"
+               href="@Url.Action("Write", "Comments")"
+               style="background-color: #ffe8e0; color: #6b3e26; border-radius: 30px; box-shadow: 2px 2px 6px rgba(0,0,0,0.1);">
+                ✍️ 我要留言
+            </a>
+        </div>
+    </div>
+
+    <!-- 🔽 留言卡片清單 -->
+    @foreach (var item in Model)
+    {
+        <div class="card mb-4 shadow-lg border-0" style="background-color: #fffaf0; border-radius: 16px;">
+            <div class="card-body">
+                <h5 class="card-title text-primary fw-bold mb-2">@item.Name 的留言</h5>
+                <p class="text-muted mb-1">
+                    分類：<strong>@item.Category</strong>　🕒 @item.CreateTime
+                </p>
+
+                <div class="mb-3">
+                    <strong>內容：</strong><br />
+                    <div class="px-3 py-2 bg-white rounded shadow-sm border">@item.Content</div>
+                </div>
+
+                <p>
+                    <strong>評分：</strong>
+                    <span style="font-size: 1.5rem; color: goldenrod;">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= item.Rating)
+                            {
+                                @:★
+                            }
+                            else
+                            {
+                                @:☆
+                            }
+                        }
+                    </span>
+                </p>
+
+                @if (!string.IsNullOrEmpty(item.ImagePath))
+                {
+                    <div class="mb-2">
+                        <strong>圖片：</strong><br />
+                        <img src="@Url.Content(item.ImagePath)" class="img-thumbnail rounded shadow-sm" style="max-width: 240px;" />
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(item.Reply))
+                {
+                    <div class="alert" style="background-color: #e7f3ff;">
+                        <strong>🗨️ 竹竹回覆：</strong><br />
+                        <div class="mt-1">@item.Reply</div>
+                        <small class="text-muted">回覆時間：@item.ReplyTime</small>
+                    </div>
+                }
+
+                @if (user != null && user.Role == "Admin")
+                {
+                    <hr />
+                    <h6 class="text-primary">✏️ 回覆留言</h6>
+                    using (Html.BeginForm("Reply", "Comments", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", item.Id)
+                        <div class="form-group">
+                            <textarea name="replyText" class="form-control" rows="2" placeholder="輸入回覆內容..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-outline-primary mt-2">送出回覆</button>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+
+
+
+
+
+<!-- 背景圖片-->
+
+<style>
+    body {
+        background-image: url('/images/background_List.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>
+

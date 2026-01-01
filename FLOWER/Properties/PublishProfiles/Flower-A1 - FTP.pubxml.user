@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+此檔案由您的 Web 專案發佈/封裝處理序使用。您可以藉由編輯此 MSBuild 檔案，
+自訂此處理序的行為。若要深入了解，請前往 https://go.microsoft.com/fwlink/?LinkID=208121。 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAfjArABz7CUyQbMHjIjKMCwAAAAACAAAAAAAQZgAAAAEAACAAAACIsWj7UuLechaBKHnyLoLXxHQgQVsic+k+JSOQyjEBEwAAAAAOgAAAAAIAACAAAADGoxZGk22rzP/Js9qMsBCS2+IZbk3sVYT7LdDlXaUqEYAAAACJc6Rs5RlKuAs7vfVUaBMBAuJS3JY9ZsMTq/RE1Z8LTyrmOLCiO4RDQ3TSleSYIB/u5Yu+Oomar8aq6VGdrAuHJqihujsoCznfSC5TSaGlSP4h+UetX8gCGMUinMMlfJMnBRRrpgg6Dlun7G0MJ+l699Ct7nCcMqv1XK7Gj+WpdkAAAABhpp4EeMhIlHd4PqxRdI/lLwRr2dFo4DDqAI0ODVY8gyntvNfnW5+h43YfV/FSLuZxqnSG+AlBe5RyXq045SSE</EncryptedPassword>
+    <_PublishTargetUrl>ftps://waws-prod-os1-003.ftp.azurewebsites.windows.net/site/wwwroot</_PublishTargetUrl>
+    <History>False|2025-12-10T09:06:52.7301026Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

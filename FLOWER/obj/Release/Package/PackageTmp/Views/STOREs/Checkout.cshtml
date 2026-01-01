@@ -1,0 +1,80 @@
+﻿@model List<FLOWER.Models.CartItem>
+@{
+    ViewBag.Title = "結帳確認";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var total = Model.Sum(x => x.Subtotal);
+    int availablePoints = Convert.ToInt32(ViewBag.MemberPoints);
+}
+
+<h2 class="text-center my-4">🧾 結帳確認</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">購物車是空的，無法結帳。</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>商品</th>
+                <th>規格</th>
+                <th>單價</th>
+                <th>數量</th>
+                <th>小計</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.ProductSpec</td>
+                    <td>@item.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Subtotal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-right mb-4">
+        <h4>🧮 原價總金額：<strong>NT$ <span id="total">@total</span></strong></h4>
+        <h5>🎁 可用點數：<span class="text-success">@availablePoints 點</span>（1點可折1元）</h5>
+    </div>
+
+    <form method="post" action="@Url.Action("CheckoutConfirmed", "STOREs")">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-right">👉 使用點數折抵：</label>
+            <div class="col-sm-4">
+                <input type="number" name="usedPoints" class="form-control" min="0" max="@availablePoints" value="0" id="usedPoints" />
+            </div>
+            <div class="col-sm-4 text-left align-self-center">
+                <small class="form-text text-muted">最多可折抵 NT$ @Math.Min(availablePoints, total)</small>
+            </div>
+        </div>
+
+        <div class="text-right mb-3">
+            <h4>💰 實付金額：<strong>NT$ <span id="finalAmount">@total</span></strong></h4>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">✅ 確認結帳</button>
+        </div>
+    </form>
+
+    <script>
+        const total = @total;
+        const maxPoints = Math.min(@availablePoints, @total);
+
+        document.getElementById("usedPoints").addEventListener("input", function () {
+            let used = parseInt(this.value) || 0;
+            if (used < 0) used = 0;
+            if (used > maxPoints) used = maxPoints;
+            this.value = used;
+            document.getElementById("finalAmount").innerText = total - used;
+        });
+    </script>
+}

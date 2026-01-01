@@ -1,0 +1,80 @@
+﻿@model FLOWER.Models.STORE
+
+@{
+    ViewBag.Title = "編輯商品";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">✏️ 編輯商品</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ID)
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.NAME)
+                    @Html.TextBoxFor(m => m.NAME, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SNAME)
+                    @Html.TextBoxFor(m => m.SNAME, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.PICNAME)
+                    @Html.TextBoxFor(m => m.PICNAME, new { @class = "form-control", placeholder = "例：ITEM01.jpg" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.PRICE)
+                    @Html.TextBoxFor(m => m.PRICE, new { @class = "form-control", type = "number" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK)
+                    @Html.TextBoxFor(m => m.MARK, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK2)
+                    @Html.TextBoxFor(m => m.MARK2, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK3)
+                    @Html.TextBoxFor(m => m.MARK3, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.QTY)
+                    @Html.TextBoxFor(m => m.QTY, new { @class = "form-control", type = "number", min = "0" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.COST)
+                    @Html.TextBoxFor(m => m.COST, new { @class = "form-control", type = "number" })
+                </div>
+
+                <div class="form-group form-check">
+                    @Html.CheckBoxFor(m => m.IsAvailable, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.IsAvailable, new { @class = "form-check-label" })
+                </div>
+                                
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CreatedAt)
+                    @Html.TextBoxFor(m => m.CreatedAt, "{0:yyyy-MM-dd HH:mm}", new { @class = "form-control", @readonly = "readonly" })
+                </div>
+
+                <button type="submit" class="btn btn-success">儲存變更</button>
+                @Html.ActionLink("返回清單", "Index", null, new { @class = "btn btn-secondary ml-2" })
+            </div>
+        </div>
+    </div>
+}

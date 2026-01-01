@@ -1,0 +1,53 @@
+﻿@model FLOWER.Models.STORE
+
+@{
+    ViewBag.Title = "商品詳細資料";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🛍 商品詳細資料</h2>
+
+<div class="container">
+    <div class="text-center mb-4">
+        <img src="@Url.Content("~/Images/ITEM/" + Model.PICNAME)" class="img-fluid rounded shadow" alt="@Model.NAME" style="max-height: 300px;" />
+    </div>
+
+    <dl class="row">
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NAME)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.NAME)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SNAME)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.SNAME)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PRICE)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PRICE)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MARK)</dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.MARK)<br />
+            @if (!string.IsNullOrWhiteSpace(Model.MARK2))
+            {
+                @Html.DisplayFor(model => model.MARK2)<br />
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.MARK3))
+            {
+                @Html.DisplayFor(model => model.MARK3)
+            }
+        </dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.QTY)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.QTY)</dd>
+
+    </dl>
+
+    <div class="mt-4">
+        @Html.ActionLink("回商品小舖", "ITEM", "STOREs", null, new { @class = "btn btn-primary" })
+
+        @using (Html.BeginForm("AddToCart", "STOREs", FormMethod.Post))
+        {
+            @Html.Hidden("id", Model.ID)
+            <button type="submit" class="btn btn-warning ml-2">加入購物車</button>
+        }
+    </div>
+</div>

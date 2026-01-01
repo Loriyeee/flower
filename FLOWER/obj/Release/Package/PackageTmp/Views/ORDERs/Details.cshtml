@@ -1,0 +1,147 @@
+﻿@model FLOWER.Models.ORDER
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "ORDER";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ORDER</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TEL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TEL)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LINE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LINE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MAIL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MAIL)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEMAND_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEMAND_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TIME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TIME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ITEM1)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ITEM1)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ITEM2)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ITEM2)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ITEM3)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ITEM3)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ITEM4)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ITEM4)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ITEM5)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ITEM5)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KIND)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KIND)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.QTY)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.QTY)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PRICE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PRICE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MEMO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MEMO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CUSTOM_ITEMS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CUSTOM_ITEMS)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

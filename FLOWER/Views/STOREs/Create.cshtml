@@ -1,0 +1,74 @@
+﻿@model FLOWER.Models.STORE
+
+@{
+    ViewBag.Title = "新增商品";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center my-4">🆕 新增商品</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.NAME)
+                    @Html.TextBoxFor(m => m.NAME, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SNAME)
+                    @Html.TextBoxFor(m => m.SNAME, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.PICNAME)
+                    @Html.TextBoxFor(m => m.PICNAME, new { @class = "form-control", placeholder = "例：ITEM01.jpg" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.PRICE)
+                    @Html.TextBoxFor(m => m.PRICE, new { @class = "form-control", type = "number", min = "0" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK)
+                    @Html.TextBoxFor(m => m.MARK, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK2)
+                    @Html.TextBoxFor(m => m.MARK2, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MARK3)
+                    @Html.TextBoxFor(m => m.MARK3, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.QTY)
+                    @Html.TextBoxFor(m => m.QTY, new { @class = "form-control", type = "number", min = "0", value = "0" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.COST)
+                    @Html.TextBoxFor(m => m.COST, new { @class = "form-control", type = "number", min = "0" })
+                </div>
+
+                <div class="form-group form-check">
+                    @Html.CheckBoxFor(m => m.IsAvailable, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.IsAvailable, new { @class = "form-check-label" })
+                </div>
+
+                <button type="submit" class="btn btn-primary">新增</button>
+                @Html.ActionLink("返回列表", "Index", null, new { @class = "btn btn-secondary ml-2" })
+            </div>
+        </div>
+    </div>
+}

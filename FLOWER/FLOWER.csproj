@@ -1,0 +1,507 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6FAE1CCE-3C7C-41CC-93DF-08545CA23C16}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FLOWER</RootNamespace>
+    <AssemblyName>FLOWER</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>8.0</LangVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServerCompact, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.SqlServerCompact.6.5.1\lib\net45\EntityFramework.SqlServerCompact.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Compact.4.0.8876.1\lib\net40\System.Data.SqlServerCe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\CardController.cs" />
+    <Compile Include="Controllers\CmsController.cs" />
+    <Compile Include="Controllers\CommentsController.cs" />
+    <Compile Include="Controllers\DreamController.cs" />
+    <Compile Include="Controllers\GamesController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\HomeShowsController.cs" />
+    <Compile Include="Controllers\MarketsController.cs" />
+    <Compile Include="Controllers\MembersController.cs" />
+    <Compile Include="Controllers\ORDERsController.cs" />
+    <Compile Include="Controllers\PointsController.cs" />
+    <Compile Include="Controllers\RoomController.cs" />
+    <Compile Include="Controllers\STOREsController.cs" />
+    <Compile Include="Controllers\WorksController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="MarketsController.cs" />
+    <Compile Include="Migrations\202506070333258_202506071133.cs" />
+    <Compile Include="Migrations\202506070333258_202506071133.Designer.cs">
+      <DependentUpon>202506070333258_202506071133.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512190504213_AddWorks.cs" />
+    <Compile Include="Migrations\202512190504213_AddWorks.Designer.cs">
+      <DependentUpon>202512190504213_AddWorks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\CardOrderItem.cs" />
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\CartOrder.cs" />
+    <Compile Include="Models\CheckInEvent.cs" />
+    <Compile Include="Models\CheckInRecord.cs" />
+    <Compile Include="Models\CheckInWinner.cs" />
+    <Compile Include="Models\Comment.cs" />
+    <Compile Include="Models\FlowerContext.cs" />
+    <Compile Include="Models\HomeShow.cs" />
+    <Compile Include="Models\Market.cs" />
+    <Compile Include="Models\Member.cs" />
+    <Compile Include="Models\ORDER.cs" />
+    <Compile Include="Models\STORE.cs" />
+    <Compile Include="Models\Work.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Views\ViewModels\CheckInEventViewModel.cs" />
+    <Compile Include="Views\ViewModels\CheckInRecordViewModel.cs" />
+    <Compile Include="Views\ViewModels\CheckInWinnerViewModel.cs" />
+    <Compile Include="Views\ViewModels\WinnerManageViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\FLOWER.sdf" />
+    <Content Include="App_Data\FLOWERContext-20250517124110.mdf" />
+    <Content Include="App_Data\FLOWERContext-20250517124110_log.ldf">
+      <DependentUpon>FLOWERContext-20250517124110.mdf</DependentUpon>
+    </Content>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\PagedList.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\author.jpg" />
+    <Content Include="Images\background.jpg" />
+    <Content Include="Images\background_about.jpg" />
+    <Content Include="Images\background_Card.jpg" />
+    <Content Include="Images\background_Comment.jpg" />
+    <Content Include="Images\background_List.jpg" />
+    <Content Include="Images\background_Make.jpg" />
+    <Content Include="Images\background_Shopping.jpg" />
+    <Content Include="Images\banner_new.jpg" />
+    <Content Include="Images\Comment\0610-1.jpg" />
+    <Content Include="Images\Comment\0610-2.jpg" />
+    <Content Include="Images\Comment\0610-3.jpg" />
+    <Content Include="Images\Comment\0610-4.jpg" />
+    <Content Include="Images\Comment\msg.jpg" />
+    <Content Include="Images\Comment\Vital.jpg" />
+    <Content Include="Images\Home\H-13.jpg" />
+    <Content Include="Images\Home\H-14.jpg" />
+    <Content Include="Images\Home\H-15.jpg" />
+    <Content Include="Images\Home\H-16.jpg" />
+    <Content Include="Images\Home\H-17.jpg" />
+    <Content Include="Images\Home\H-18.jpg" />
+    <Content Include="Images\Home\H-19.jpg" />
+    <Content Include="Images\Home\H-20.jpg" />
+    <Content Include="Images\Home\H-21.jpg" />
+    <Content Include="Images\Markets\GO-1.jpg" />
+    <Content Include="Images\Markets\GO-2.jpg" />
+    <Content Include="Images\Markets\GO-3.jpg" />
+    <Content Include="Images\Markets\GO-4.jpg" />
+    <Content Include="Images\Markets\GO-5.jpg" />
+    <Content Include="Images\Markets\GO-6.jpg" />
+    <Content Include="Images\Markets\GO-7.jpg" />
+    <Content Include="Images\Markets\GO-8.jpg" />
+    <Content Include="Images\Markets\GO-9.jpg" />
+    <Content Include="Images\Home\H-1.jpg" />
+    <Content Include="Images\Home\H-10.jpg" />
+    <Content Include="Images\Home\H-11.jpg" />
+    <Content Include="Images\Home\H-12.jpg" />
+    <Content Include="Images\Home\H-2.jpg" />
+    <Content Include="Images\Home\H-3.jpg" />
+    <Content Include="Images\Home\H-4.jpg" />
+    <Content Include="Images\Home\H-5.jpg" />
+    <Content Include="Images\Home\H-6.jpg" />
+    <Content Include="Images\Home\H-7.jpg" />
+    <Content Include="Images\Home\H-8.jpg" />
+    <Content Include="Images\Home\H-9.jpg" />
+    <Content Include="Images\ITEM\ITEM.jpg" />
+    <Content Include="Images\ITEM\ITEM01.jpg" />
+    <Content Include="Images\ITEM\ITEM02.jpg" />
+    <Content Include="Images\ITEM\ITEM03.jpg" />
+    <Content Include="Images\ITEM\ITEM04.jpg" />
+    <Content Include="Images\ITEM\ITEM05.jpg" />
+    <Content Include="Images\ITEM\ITEM06.jpg" />
+    <Content Include="Images\ITEM\ITEM07.jpg" />
+    <Content Include="Images\ITEM\ITEM08.jpg" />
+    <Content Include="Images\logo.jpg" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Views\Comment\MessageWall.cshtml" />
+    <Content Include="Views\Comment\Write.cshtml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP1.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP10.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP11.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP2.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP3.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP4.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP5.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP6.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP7.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP8.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - FTP9.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP1.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP10.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP11.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP2.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP3.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP4.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP5.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP6.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP7.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP8.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - ReadOnly - FTP9.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy1.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy10.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy11.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy2.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy3.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy4.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy5.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy6.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy7.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy8.pubxml" />
+    <None Include="Properties\PublishProfiles\Flower-A1 - Web Deploy9.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <Content Include="Views\GAME\game.cshtml" />
+    <Content Include="Views\Works\Share.cshtml" />
+    <Content Include="Views\Works\Write.cshtml" />
+    <Content Include="Views\Dream\Gallery.cshtml" />
+    <Content Include="Views\Dream\Index.cshtml" />
+    <Content Include="Views\Room\Index.cshtml" />
+    <Content Include="Views\Points\Deposit.cshtml" />
+    <None Include="_bin_deployableAssemblies\x86\sqlcese40.dll" />
+    <None Include="_bin_deployableAssemblies\x86\sqlceqp40.dll" />
+    <None Include="_bin_deployableAssemblies\x86\sqlceme40.dll" />
+    <None Include="_bin_deployableAssemblies\x86\sqlceer40EN.dll" />
+    <None Include="_bin_deployableAssemblies\x86\sqlcecompact40.dll" />
+    <None Include="_bin_deployableAssemblies\x86\sqlceca40.dll" />
+    <None Include="_bin_deployableAssemblies\x86\Microsoft.VC90.CRT\README_ENU.txt" />
+    <None Include="_bin_deployableAssemblies\x86\Microsoft.VC90.CRT\msvcr90.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlcese40.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlceqp40.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlceme40.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlceer40EN.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlcecompact40.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\sqlceca40.dll" />
+    <None Include="_bin_deployableAssemblies\amd64\Microsoft.VC90.CRT\README_ENU.txt" />
+    <None Include="_bin_deployableAssemblies\amd64\Microsoft.VC90.CRT\msvcr90.dll" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\HomeShows\Create.cshtml" />
+    <Content Include="Views\HomeShows\Delete.cshtml" />
+    <Content Include="Views\HomeShows\Details.cshtml" />
+    <Content Include="Views\HomeShows\Edit.cshtml" />
+    <Content Include="Views\HomeShows\Index.cshtml" />
+    <Content Include="Views\Markets\Create.cshtml" />
+    <Content Include="Views\Markets\Delete.cshtml" />
+    <Content Include="Views\Markets\Details.cshtml" />
+    <Content Include="Views\Markets\Edit.cshtml" />
+    <Content Include="Views\Markets\Index.cshtml" />
+    <Content Include="Views\Markets\GoShopping.cshtml" />
+    <Content Include="Views\Cms\Admin.cshtml" />
+    <Content Include="Views\ORDERs\Make.cshtml" />
+    <Content Include="Views\ORDERs\Delete.cshtml" />
+    <Content Include="Views\ORDERs\Details.cshtml" />
+    <Content Include="Views\ORDERs\Edit.cshtml" />
+    <Content Include="Views\ORDERs\Order_backend.cshtml" />
+    <Content Include="Views\ORDERs\ThankYou.cshtml" />
+    <Content Include="Views\Members\Register.cshtml" />
+    <Content Include="Views\Members\Login.cshtml" />
+    <Content Include="Views\Members\ProfilePage.cshtml" />
+    <Content Include="Views\Members\Edit.cshtml" />
+    <Content Include="Views\Members\ForgotPassword.cshtml" />
+    <Content Include="Views\Members\ResetPassword.cshtml" />
+    <Content Include="Views\Members\AdminList.cshtml" />
+    <Content Include="Views\Members\AdminEdit.cshtml" />
+    <Content Include="Views\Members\AdminDelete.cshtml" />
+    <Content Include="Views\Card\CheckIn.cshtml" />
+    <Content Include="Views\Card\Record.cshtml" />
+    <Content Include="Views\Card\Winner.cshtml" />
+    <Content Include="Views\Card\EventList.cshtml" />
+    <Content Include="Views\Card\EventCreate.cshtml" />
+    <Content Include="Views\Card\EventEdit.cshtml" />
+    <Content Include="Views\Card\WinnerManage.cshtml" />
+    <Content Include="Views\Card\DrawWinners.cshtml" />
+    <Content Include="Views\Card\WinnerManageByEvent.cshtml" />
+    <Content Include="Views\Card\WinnerEdit.cshtml" />
+    <Content Include="Views\Comments\Write.cshtml" />
+    <Content Include="Views\Comments\List.cshtml" />
+    <Content Include="Views\Comments\BackendList.cshtml" />
+    <Content Include="Views\Comments\Delete.cshtml" />
+    <Content Include="Views\Card\Marquee.cshtml" />
+    <Content Include="Views\STOREs\Cart.cshtml" />
+    <Content Include="Views\STOREs\Checkout.cshtml" />
+    <Content Include="Views\STOREs\Create.cshtml" />
+    <Content Include="Views\STOREs\Delete.cshtml" />
+    <Content Include="Views\STOREs\Details.cshtml" />
+    <Content Include="Views\STOREs\Edit.cshtml" />
+    <Content Include="Views\STOREs\Index.cshtml" />
+    <Content Include="Views\STOREs\ITEM.cshtml" />
+    <Content Include="Views\STOREs\OrderList.cshtml" />
+    <Content Include="Views\STOREs\OrderResult.cshtml" />
+    <Content Include="Views\STOREs\OrderAdminList.cshtml" />
+    <Content Include="Views\STOREs\OrderAdminDetail.cshtml" />
+    <None Include="_bin_deployableAssemblies\amd64\Microsoft.VC90.CRT\Microsoft.VC90.CRT.manifest" />
+    <None Include="_bin_deployableAssemblies\x86\Microsoft.VC90.CRT\Microsoft.VC90.CRT.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202506070333258_202506071133.resx">
+      <DependentUpon>202506070333258_202506071133.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512190504213_AddWorks.resx">
+      <DependentUpon>202512190504213_AddWorks.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59161</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:59161/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 套件。請啟用 NuGet 套件還原，以下載該套件。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <ItemGroup>
+    <Content Include="Images\Comment\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

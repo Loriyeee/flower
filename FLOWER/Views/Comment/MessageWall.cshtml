@@ -1,0 +1,118 @@
+﻿@model IEnumerable<FLOWER.Models.Comment>
+@{
+    ViewBag.Title = "🌸 留言牆";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .comment-card {
+        background: #fffafc;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-family: 'Segoe UI', '微軟正黑體', sans-serif;
+    }
+
+    .comment-title {
+        font-weight: bold;
+        color: #8b4b5a;
+    }
+
+    .comment-meta {
+        font-size: 0.9rem;
+        color: #999;
+        margin-bottom: 0.5rem;
+    }
+
+    .comment-stars {
+        color: #f5a3b5;
+        font-size: 1.2rem;
+    }
+
+    .comment-img {
+        max-width: 200px;
+        border-radius: 1rem;
+        margin-top: 1rem;
+    }
+
+    .filter-section {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+        .filter-section form {
+            display: inline-block;
+            gap: 1rem;
+        }
+
+    .btn-pink {
+        background: #fce1e8;
+        color: #8b4b5a;
+        border: none;
+        border-radius: 1rem;
+        padding: 0.4rem 1rem;
+        margin-left: 0.5rem;
+    }
+</style>
+
+<div class="container my-5">
+    <h3 class="text-center mb-4">🌸 留言牆</h3>
+
+    <div class="filter-section">
+        @using (Html.BeginForm("MessageWall", "Comment", FormMethod.Get))
+        {
+            <label>分類：</label>
+            <select name="category" class="form-select d-inline w-auto">
+                <option value="">全部</option>
+                <option value="✨ 一般留言">✨ 一般留言</option>
+                <option value="❓ 問題詢問">❓ 問題詢問</option>
+                <option value="💡 意見建議">💡 意見建議</option>
+                <option value="❤️ 愛的鼓勵">❤️ 愛的鼓勵</option>
+                <option value="🧸 售後服務">🧸 售後服務</option>
+            </select>
+
+            <label>排序：</label>
+            <select name="sort" class="form-select d-inline w-auto">
+                <option value="time">🕒 時間新 → 舊</option>
+                <option value="rate">⭐ 評分高 → 低</option>
+            </select>
+
+            <button type="submit" class="btn btn-pink">篩選</button>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">目前尚無留言。</div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="comment-card">
+                <div class="comment-title">@item.Name (@item.Category)</div>
+                <div class="comment-meta">@item.CreateTime.ToString("yyyy/MM/dd HH:mm")</div>
+                <div class="comment-stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= item.Rating)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-star"></i>
+                        }
+                    }
+                </div>
+                <p class="mt-2">@item.Content</p>
+
+                @if (!string.IsNullOrEmpty(item.ImagePath))
+                {
+                    <img src="@Url.Content(item.ImagePath)" class="comment-img" />
+                }
+            </div>
+        }
+    }
+</div>
