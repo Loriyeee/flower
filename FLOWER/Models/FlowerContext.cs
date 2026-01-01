@@ -9,6 +9,8 @@ namespace FLOWER.Models
         public DbSet<ORDER> ORDERs { get; set; }
         public DbSet<HomeShow> HomeShows { get; set; }
 
+        public DbSet<Classdiy> Classdiys { get; set; }
+
         public DbSet<CheckInEvent> CheckInEvents { get; set; }
         public DbSet<CheckInRecord> CheckInRecords { get; set; }
         public DbSet<CheckInWinner> CheckInWinners { get; set; }

@@ -141,6 +141,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\CardController.cs" />
+    <Compile Include="Controllers\ClassDiyController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
     <Compile Include="Controllers\CommentsController.cs" />
     <Compile Include="Controllers\DreamController.cs" />
@@ -166,6 +167,10 @@
     <Compile Include="Migrations\202512190504213_AddWorks.Designer.cs">
       <DependentUpon>202512190504213_AddWorks.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202601010713581_AddClassDiy.cs" />
+    <Compile Include="Migrations\202601010713581_AddClassDiy.Designer.cs">
+      <DependentUpon>202601010713581_AddClassDiy.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\CardOrderItem.cs" />
     <Compile Include="Models\CartItem.cs" />
@@ -173,6 +178,7 @@
     <Compile Include="Models\CheckInEvent.cs" />
     <Compile Include="Models\CheckInRecord.cs" />
     <Compile Include="Models\CheckInWinner.cs" />
+    <Compile Include="Models\Classdiy.cs" />
     <Compile Include="Models\Comment.cs" />
     <Compile Include="Models\FlowerContext.cs" />
     <Compile Include="Models\HomeShow.cs" />
@@ -320,6 +326,7 @@
     <Content Include="Views\Dream\Index.cshtml" />
     <Content Include="Views\Room\Index.cshtml" />
     <Content Include="Views\Points\Deposit.cshtml" />
+    <Content Include="Views\ClassDiy\Create.cshtml" />
     <None Include="_bin_deployableAssemblies\x86\sqlcese40.dll" />
     <None Include="_bin_deployableAssemblies\x86\sqlceqp40.dll" />
     <None Include="_bin_deployableAssemblies\x86\sqlceme40.dll" />
@@ -454,6 +461,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202512190504213_AddWorks.resx">
       <DependentUpon>202512190504213_AddWorks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202601010713581_AddClassDiy.resx">
+      <DependentUpon>202601010713581_AddClassDiy.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
